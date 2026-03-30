@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git clone:*)",
+      "Bash(cp -r temp_clone/* temp_clone/.* .)",
+      "Bash(rm -rf temp_clone)",
+      "Bash(while read:*)",
+      "Bash(do echo:*)",
+      "Read(//c/CODING/Neelakar_2/**)",
+      "Bash(npx:*)",
+      "Bash(cp:*)",
+      "Bash(cp -r /tmp/neelakar-site/. .)",
+      "Bash(rm -rf /tmp/neelakar-site)",
+      "Bash(cp -r /tmp/neelakar-site/* /tmp/neelakar-site/.gitignore /tmp/neelakar-site/.eslintrc* .)",
+      "Bash(cp /tmp/neelakar-site/package.json /tmp/neelakar-site/next.config.ts /tmp/neelakar-site/tsconfig.json /tmp/neelakar-site/next-env.d.ts /tmp/neelakar-site/postcss.config.mjs /tmp/neelakar-site/.gitignore .)",
+      "Bash(cp -r /tmp/neelakar-site/src .)",
+      "Bash(cp -r /tmp/neelakar-site/public .)",
+      "Bash(npm install:*)",
+      "Bash(find src:*)"
+    ]
+  }
+}
