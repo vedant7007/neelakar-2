@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
+import TiltCard from "@/components/TiltCard";
 
 function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: string }) {
   const [count, setCount] = useState(0);
@@ -92,8 +93,8 @@ export default function WhyUsSection() {
             {stats.map((stat, i) => (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.6 }}
                 className="relative group"
@@ -167,13 +168,13 @@ export default function WhyUsSection() {
               {reasons.map((reason, i) => (
                 <motion.div
                   key={reason.title}
-                  initial={{ opacity: 0, y: 40, rotateX: 5 }}
-                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                  initial={{ opacity: 0, y: 40, filter: "blur(6px)" }}
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.6, delay: i * 0.12 }}
-                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
                   className="group"
                 >
+                  <TiltCard tiltAmount={4} className="rounded-[1.5rem]">
                   <div className="relative rounded-[1.5rem] bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_4px_40px_-12px_rgba(0,0,0,0.06)] p-8 lg:p-10 overflow-hidden transition-all duration-500 hover:shadow-[0_8px_60px_-12px_rgba(0,0,0,0.1)] hover:bg-white/80">
                     {/* Gradient corner accent */}
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary/[0.04] to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -194,6 +195,7 @@ export default function WhyUsSection() {
                       </div>
                     </div>
                   </div>
+                  </TiltCard>
                 </motion.div>
               ))}
             </div>

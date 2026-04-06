@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
@@ -18,74 +18,92 @@ interface TrailItem {
   x: number;
   y: number;
   src: string;
+  rotation: number;
 }
 
 export default function MouseTrailImages() {
   const [trail, setTrail] = useState<TrailItem[]>([]);
-  const containerRef = useRef<HTMLDivElement>(null);
   const lastPos = useRef({ x: 0, y: 0 });
   const imgIndex = useRef(0);
   const idCounter = useRef(0);
+  const [isMounted, setIsMounted] = useState(false);
 
-  const handleMove = useCallback((e: MouseEvent) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    // Only spawn new image if mouse moved enough distance
-    const dx = x - lastPos.current.x;
-    const dy = y - lastPos.current.y;
-    const dist = Math.sqrt(dx * dx + dy * dy);
-
-    if (dist > 100) {
-      lastPos.current = { x, y };
-      const newItem: TrailItem = {
-        id: idCounter.current++,
-        x,
-        y,
-        src: trailImages[imgIndex.current % trailImages.length],
-      };
-      imgIndex.current++;
-
-      setTrail((prev) => [...prev.slice(-4), newItem]);
-
-      // Auto remove after animation
-      setTimeout(() => {
-        setTrail((prev) => prev.filter((item) => item.id !== newItem.id));
-      }, 1500);
-    }
+  useEffect(() => {
+    setIsMounted(true);
   }, []);
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    el.addEventListener("mousemove", handleMove);
-    return () => el.removeEventListener("mousemove", handleMove);
-  }, [handleMove]);
+    if (!isMounted) return;
+
+    const handleMove = (e: MouseEvent) => {
+      const x = e.clientX;
+      const y = e.clientY;
+
+      const dx = x - lastPos.current.x;
+      const dy = y - lastPos.current.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist > 80) {
+        lastPos.current = { x, y };
+        const newItem: TrailItem = {
+          id: idCounter.current++,
+          x,
+          y,
+          src: trailImages[imgIndex.current % trailImages.length],
+          rotation: -12 + Math.random() * 24,
+        };
+        imgIndex.current++;
+
+        setTrail((prev) => [...prev.slice(-5), newItem]);
+
+        setTimeout(() => {
+          setTrail((prev) => prev.filter((item) => item.id !== newItem.id));
+        }, 1200);
+      }
+    };
+
+    window.addEventListener("mousemove", handleMove);
+    return () => window.removeEventListener("mousemove", handleMove);
+  }, [isMounted]);
+
+  if (!isMounted) return null;
 
   return (
-    <div ref={containerRef} className="absolute inset-0 overflow-hidden pointer-events-auto z-0">
+    <div className="fixed inset-0 pointer-events-none z-[2]">
       <AnimatePresence>
-        {trail.map((item) => (
+        {trail.map((item, i) => (
           <motion.div
             key={item.id}
-            initial={{ opacity: 0, scale: 0.5, rotate: -5 + Math.random() * 10 }}
-            animate={{ opacity: 0.8, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
+            initial={{
+              opacity: 0,
+              scale: 0.3,
+              rotate: item.rotation,
+            }}
+            animate={{
+              opacity: 0.85,
+              scale: 1,
+              rotate: item.rotation,
+            }}
+            exit={{
+              opacity: 0,
+              scale: 0.5,
+              y: 30,
+              filter: "blur(6px)",
+            }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="absolute pointer-events-none"
             style={{
-              left: item.x - 75,
-              top: item.y - 50,
+              position: "fixed",
+              left: item.x - 80,
+              top: item.y - 55,
+              zIndex: i,
             }}
           >
-            <div className="w-[150px] h-[100px] rounded-xl overflow-hidden shadow-xl shadow-black/20">
+            <div className="w-[160px] h-[110px] rounded-xl overflow-hidden shadow-2xl shadow-black/40 border border-white/10">
               <Image
                 src={item.src}
-                alt="Trail"
-                width={150}
-                height={100}
+                alt=""
+                width={160}
+                height={110}
                 unoptimized
                 className="w-full h-full object-cover"
               />

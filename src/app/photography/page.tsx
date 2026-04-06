@@ -99,6 +99,9 @@ export default function PhotographyPage() {
 
   return (
     <>
+      {/* Mouse trail overlay — fixed position, covers whole page */}
+      <MouseTrailImages />
+
       {/* ═══════════════ SECTION 1 — HERO ═══════════════ */}
       <section
         className="relative flex items-center overflow-hidden bg-dark-soft noise-bg"
@@ -109,8 +112,7 @@ export default function PhotographyPage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(62,117,135,0.15)_0%,transparent_60%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,transparent_40%,rgba(0,0,0,0.6)_100%)]" />
 
-        {/* Mouse trail — images appear as you move cursor */}
-        <MouseTrailImages />
+        {/* Mouse trail — rendered as fixed overlay */}
 
         <div className="relative z-10 w-full mx-auto max-w-[90rem] px-6 lg:px-12 py-40 lg:py-52">
           <div className="max-w-5xl">
@@ -254,13 +256,15 @@ export default function PhotographyPage() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: i * 0.06, ease: "easeOut", duration: 0.5 }}
                 className="group relative shrink-0 w-[400px] lg:w-[500px] h-[350px] lg:h-[450px] rounded-2xl overflow-hidden cursor-pointer"
+                data-cursor-hover
+                whileHover={{ y: -8, transition: { duration: 0.3 } }}
               >
                 <Image
                   src={item.src}
                   alt={item.label}
                   fill
                   unoptimized
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                   sizes="500px"
                 />
                 {/* Gradient overlay */}
