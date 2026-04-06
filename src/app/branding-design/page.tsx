@@ -33,8 +33,8 @@ export default function BrandingDesignPage() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-end">
             <div>
               <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                initial={{ opacity: 0, filter: "blur(4px)" }}
+                animate={{ opacity: 1, filter: "blur(0px)" }}
                 transition={{ duration: 0.5 }}
                 className="text-[11px] font-medium tracking-[0.4em] text-primary uppercase"
               >
@@ -54,14 +54,14 @@ export default function BrandingDesignPage() {
                 </motion.h1>
               </div>
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ delay: 0.4 }}
                 className="mt-8 text-muted leading-relaxed max-w-md"
               >
                 We don&apos;t just design logos — we build brand worlds. From visual identity to strategic positioning, every element is crafted to make your brand unforgettable.
               </motion.p>
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-8">
+              <motion.div initial={{ opacity: 0, filter: "blur(4px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} transition={{ delay: 0.6 }} className="mt-8">
                 <a href="https://wa.me/+917330792205" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 rounded-full bg-dark text-white px-8 py-4 text-sm font-semibold tracking-wide transition-all duration-300 hover:bg-primary hover:shadow-2xl hover:shadow-primary/20">
                   Start Your Brand Journey
                   <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:rotate-45">
@@ -89,16 +89,16 @@ export default function BrandingDesignPage() {
             {/* Left - Sticky heading */}
             <div className="lg:sticky lg:top-32 lg:self-start">
               <motion.span
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+                initial={{ opacity: 0, filter: "blur(4px)" }}
+                whileInView={{ opacity: 1, filter: "blur(0px)" }}
                 viewport={{ once: true }}
                 className="text-[11px] font-medium tracking-[0.4em] text-primary uppercase"
               >
                 Capabilities
               </motion.span>
               <motion.h2
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1, ease: "easeOut" }}
                 className="font-display text-4xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-dark leading-[1.05] mt-4"
@@ -107,8 +107,8 @@ export default function BrandingDesignPage() {
                 <span className="italic gradient-text">Craft.</span>
               </motion.h2>
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2, ease: "easeOut" }}
                 className="mt-6 text-muted leading-relaxed max-w-md"
@@ -122,8 +122,8 @@ export default function BrandingDesignPage() {
               {craftItems.map((item, i) => (
                 <motion.div
                   key={item.num}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.5, ease: "easeOut", delay: i * 0.05 }}
                   className="py-8 lg:py-10 border-b border-warm-grey last:border-b-0"
@@ -147,10 +147,10 @@ export default function BrandingDesignPage() {
       {/* Process - Timeline style */}
       <section className="py-28 lg:py-36 bg-dark text-white noise-bg">
         <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
-          <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-primary-light uppercase">
+          <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-primary-light uppercase">
             Our Process
           </motion.span>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] mt-4 mb-20">
+          <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] mt-4 mb-20">
             From concept to <span className="italic text-primary-light">reality.</span>
           </motion.h2>
 
@@ -158,8 +158,8 @@ export default function BrandingDesignPage() {
             {process.map((p, i) => (
               <motion.div
                 key={p.step}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, x: -30, filter: "blur(4px)" }}
+                whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 className="group grid lg:grid-cols-12 gap-6 py-12 border-t border-white/[0.06] first:border-t-0"
@@ -182,10 +182,10 @@ export default function BrandingDesignPage() {
       {/* CTA */}
       <section className="py-28 lg:py-36 bg-primary text-white text-center">
         <div className="mx-auto max-w-3xl px-6">
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="font-display text-4xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
+          <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} className="font-display text-4xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
             Ready to build a brand that <span className="italic">lasts?</span>
           </motion.h2>
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="mt-10 flex flex-wrap justify-center gap-4">
+          <motion.div initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="mt-10 flex flex-wrap justify-center gap-4">
             <a href="https://wa.me/+917330792205" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 rounded-full bg-white text-primary px-8 py-4 text-sm font-semibold tracking-wide transition-all duration-300 hover:bg-dark hover:text-white hover:shadow-2xl">
               Let&apos;s Talk Branding
               <svg className="h-4 w-4 transition-transform group-hover:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>

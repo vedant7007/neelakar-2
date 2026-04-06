@@ -28,7 +28,7 @@ export default function WebDesignPage() {
         <div className="relative z-10 w-full mx-auto max-w-[90rem] px-6 lg:px-12 py-32">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3 mb-8">
+              <motion.div initial={{ opacity: 0, filter: "blur(4px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} className="flex items-center gap-3 mb-8">
                 <span className="font-mono text-xs text-primary/60">&lt;/&gt;</span>
                 <span className="text-[11px] font-medium tracking-[0.4em] text-primary-light uppercase">Digital Craft</span>
               </motion.div>
@@ -42,11 +42,11 @@ export default function WebDesignPage() {
                 </motion.h1>
               </div>
 
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="mt-8 text-white/50 leading-relaxed max-w-md">
+              <motion.p initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ delay: 0.4 }} className="mt-8 text-white/50 leading-relaxed max-w-md">
                 Websites that don&apos;t just look beautiful — they perform. Built with cutting-edge technology, optimized for speed, and designed for conversion.
               </motion.p>
 
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-10">
+              <motion.div initial={{ opacity: 0, filter: "blur(4px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} transition={{ delay: 0.6 }} className="mt-10">
                 <a href="https://wa.me/+917330792205" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 rounded-full bg-primary text-white px-8 py-4 text-sm font-semibold tracking-wide transition-all duration-300 hover:bg-primary-dark hover:shadow-2xl hover:shadow-primary/30">
                   Start Your Project
                   <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:rotate-45">
@@ -83,8 +83,8 @@ export default function WebDesignPage() {
       {/* Features - Alternating zigzag layout */}
       <section className="py-28 lg:py-36 bg-background">
         <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
-          <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-primary uppercase">What We Build</motion.span>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-16">
+          <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-primary uppercase">What We Build</motion.span>
+          <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-16">
             Code meets <span className="italic gradient-text">creativity.</span>
           </motion.h2>
 
@@ -96,8 +96,8 @@ export default function WebDesignPage() {
               return (
                 <motion.div
                   key={f.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, ease: "easeOut" }}
                   className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 border-t border-warm-grey py-10 lg:py-14 items-center"
@@ -147,10 +147,10 @@ export default function WebDesignPage() {
       {/* CTA */}
       <section className="py-28 lg:py-36 bg-dark text-white text-center noise-bg">
         <div className="mx-auto max-w-3xl px-6">
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="font-display text-4xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
+          <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} className="font-display text-4xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
             Let&apos;s build your <span className="italic text-primary-light">digital home.</span>
           </motion.h2>
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="mt-10 flex flex-wrap justify-center gap-4">
+          <motion.div initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="mt-10 flex flex-wrap justify-center gap-4">
             <a href="https://wa.me/+917330792205" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 rounded-full bg-primary text-white px-8 py-4 text-sm font-semibold transition-all hover:bg-primary-dark hover:shadow-2xl hover:shadow-primary/30">
               Start Building
               <svg className="h-4 w-4 transition-transform group-hover:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>

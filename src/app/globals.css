@@ -3,15 +3,17 @@
 @theme inline {
   --color-background: #faf9f6;
   --color-foreground: #1a1a1a;
-  --color-primary: #c4652a;
-  --color-primary-dark: #a3521f;
-  --color-primary-light: #e8945e;
-  --color-teal: #1a7a7a;
-  --color-teal-dark: #145f5f;
-  --color-teal-light: #2a9d9d;
-  --color-sage: #6b7c5e;
+  --color-primary: #cb5d2c;
+  --color-primary-dark: #a84b23;
+  --color-primary-light: #d9825a;
+  --color-teal: #3e7587;
+  --color-teal-dark: #2f5a68;
+  --color-teal-light: #5a9aae;
+  --color-sage: #4d6a75;
   --color-cream: #f5f0e8;
-  --color-warm-grey: #e8e4de;
+  --color-warm-grey: #DBDBDB;
+  --color-yellow: #fbfadd;
+  --color-grey: #DBDBDB;
   --color-dark: #0f0f0f;
   --color-dark-soft: #1a1a1a;
   --color-muted: #7a7a7a;
@@ -31,6 +33,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Hide default cursor on desktop */
+@media (pointer: fine) {
+  * { cursor: none !important; }
+}
+
 ::selection {
   background: var(--color-primary);
   color: white;
@@ -48,7 +55,7 @@ body {
 
 /* Gradient text utility */
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 50%, var(--color-teal) 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 40%, var(--color-teal) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

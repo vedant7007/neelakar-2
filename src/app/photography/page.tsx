@@ -1,68 +1,72 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import MouseTrailImages from "@/components/MouseTrailImages";
 
-const categories = ["All", "Product", "Events", "Portraits", "Aerial", "Brand Films", "Studio"] as const;
+/* ─── Data ─── */
 
 const galleryItems = [
   {
-    src: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=80",
-    alt: "Camera and photography equipment",
-    category: "Product",
-    span: "col-span-1 row-span-2",
-    height: 500,
+    src: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&q=80",
+    label: "Product Photography",
   },
   {
-    src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80",
-    alt: "Photographer at work",
-    category: "Portraits",
-    span: "col-span-1 row-span-1",
-    height: 300,
+    src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80",
+    label: "Behind the Lens",
   },
   {
-    src: "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=600&q=80",
-    alt: "Studio setup with professional lighting",
-    category: "Studio",
-    span: "col-span-1 row-span-1",
-    height: 300,
+    src: "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=800&q=80",
+    label: "Studio Setup",
   },
   {
-    src: "https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=600&q=80",
-    alt: "Event photography",
-    category: "Events",
-    span: "col-span-1 row-span-2",
-    height: 500,
+    src: "https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=800&q=80",
+    label: "Event Coverage",
   },
   {
-    src: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=600&q=80",
-    alt: "Portrait photography",
-    category: "Portraits",
-    span: "col-span-1 row-span-1",
-    height: 350,
+    src: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=800&q=80",
+    label: "Portrait Session",
   },
   {
-    src: "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600&q=80",
-    alt: "Product photography setup",
-    category: "Product",
-    span: "col-span-1 row-span-1",
-    height: 350,
+    src: "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&q=80",
+    label: "Product Styling",
   },
   {
-    src: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80",
-    alt: "Drone aerial photography",
-    category: "Aerial",
-    span: "col-span-2 row-span-1",
-    height: 350,
+    src: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80",
+    label: "Aerial & Drone",
   },
   {
-    src: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&q=80",
-    alt: "Wedding and event photography",
-    category: "Brand Films",
-    span: "col-span-1 row-span-1",
-    height: 350,
+    src: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80",
+    label: "Brand Films",
+  },
+];
+
+const services = [
+  {
+    title: "Product Photography",
+    desc: "High-end product shots that make your offerings irresistible. Clean, detailed, and styled to perfection.",
+  },
+  {
+    title: "Event Coverage",
+    desc: "Candid and curated coverage of corporate events, launches, conferences, and celebrations.",
+  },
+  {
+    title: "Brand Films",
+    desc: "Cinematic short films that tell your brand story with emotion, pacing, and professional production value.",
+  },
+  {
+    title: "Social Content",
+    desc: "Scroll-stopping reels, stories, and posts crafted for engagement across every platform.",
+  },
+  {
+    title: "Aerial & Drone",
+    desc: "Breathtaking aerial perspectives for real estate, events, and cinematic brand videos.",
+  },
+  {
+    title: "Post Production",
+    desc: "Color grading, retouching, compositing, and editing that elevates raw footage into polished art.",
   },
 ];
 
@@ -84,18 +88,29 @@ const processSteps = [
   },
 ];
 
+/* ─── Component ─── */
+
 export default function PhotographyPage() {
-  const [activeFilter, setActiveFilter] = useState<string>("All");
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: galleryRef, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-70%"]);
+
+  const [hoveredService, setHoveredService] = useState<number | null>(null);
 
   return (
     <>
-      {/* Hero - Dark cinematic feel, taller */}
-      <section className="relative flex items-center overflow-hidden bg-dark-soft noise-bg" style={{ minHeight: "110vh" }}>
-        {/* Gradient overlay */}
+      {/* ═══════════════ SECTION 1 — HERO ═══════════════ */}
+      <section
+        className="relative flex items-center overflow-hidden bg-dark-soft noise-bg"
+        style={{ minHeight: "100vh" }}
+      >
+        {/* Gradient layers */}
         <div className="absolute inset-0 bg-gradient-to-br from-dark via-dark-soft to-teal-dark/20" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(26,122,122,0.15)_0%,transparent_60%)]" />
-        {/* Extra vignette for drama */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(62,117,135,0.15)_0%,transparent_60%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,transparent_40%,rgba(0,0,0,0.6)_100%)]" />
+
+        {/* Mouse trail — images appear as you move cursor */}
+        <MouseTrailImages />
 
         <div className="relative z-10 w-full mx-auto max-w-[90rem] px-6 lg:px-12 py-40 lg:py-52">
           <div className="max-w-5xl">
@@ -140,7 +155,7 @@ export default function PhotographyPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="mt-12 flex flex-wrap gap-4"
+              className="mt-12"
             >
               <a
                 href="https://wa.me/+917330792205"
@@ -168,7 +183,7 @@ export default function PhotographyPage() {
             </motion.div>
           </div>
 
-          {/* Decorative camera viewfinder */}
+          {/* Camera viewfinder decoration */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -195,77 +210,148 @@ export default function PhotographyPage() {
         </motion.div>
       </section>
 
-      {/* Photo Gallery - Masonry/Bento */}
-      <section className="py-28 lg:py-36 bg-background">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-            <div>
-              <motion.span
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                className="text-[11px] font-medium tracking-[0.4em] text-teal uppercase"
-              >
-                Our Work
-              </motion.span>
-              <motion.h2
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-                className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4"
-              >
-                Every frame, <span className="italic text-teal">intentional.</span>
-              </motion.h2>
-            </div>
+      {/* ═══════════════ SECTION 2 — HORIZONTAL SCROLL GALLERY ═══════════════ */}
+      <section ref={galleryRef} className="relative bg-dark" style={{ height: "300vh" }}>
+        <div className="sticky top-0 h-screen flex items-center overflow-hidden">
+          {/* Left-side label */}
+          <div className="absolute top-12 left-6 lg:left-12 z-20">
+            <motion.span
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="text-[11px] font-medium tracking-[0.4em] text-teal-light uppercase block"
+            >
+              Our Work
+            </motion.span>
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.15 }}
+              className="text-white/30 text-xs mt-2 tracking-wider"
+            >
+              Scroll to explore
+            </motion.p>
           </div>
 
-          {/* Filter Tabs */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-wrap gap-2 mb-12"
-          >
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveFilter(cat)}
-                className={`rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 ${
-                  activeFilter === cat
-                    ? "bg-teal text-white shadow-lg shadow-teal/20"
-                    : "bg-dark-soft/10 text-dark/60 hover:bg-dark-soft/20 hover:text-dark"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </motion.div>
+          {/* Horizontal strip */}
+          <motion.div style={{ x }} className="flex gap-6 pl-6 lg:pl-12">
+            {/* Leading spacer with section title */}
+            <div className="shrink-0 flex flex-col justify-center w-[280px] lg:w-[360px]">
+              <h2 className="font-display text-4xl lg:text-6xl font-bold tracking-tight text-white leading-[1.05]">
+                Every frame,
+                <br />
+                <span className="italic text-teal-light">intentional.</span>
+              </h2>
+            </div>
 
-          {/* Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-[180px]">
+            {/* Photo cards */}
             {galleryItems.map((item, i) => (
               <motion.div
                 key={item.src}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ delay: i * 0.08, ease: "easeOut", duration: 0.5 }}
-                className={`group relative overflow-hidden rounded-2xl cursor-pointer ${item.span}`}
+                transition={{ delay: i * 0.06, ease: "easeOut", duration: 0.5 }}
+                className="group relative shrink-0 w-[400px] lg:w-[500px] h-[350px] lg:h-[450px] rounded-2xl overflow-hidden cursor-pointer"
               >
                 <Image
                   src={item.src}
-                  alt={item.alt}
+                  alt={item.label}
                   fill
                   unoptimized
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  sizes="500px"
                 />
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-dark/0 group-hover:bg-dark/60 transition-all duration-500 flex items-end justify-start p-6">
-                  <div className="translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                    <span className="inline-block rounded-full bg-teal/90 px-4 py-1.5 text-xs font-semibold tracking-wider text-white uppercase">
-                      {item.category}
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent group-hover:from-black/50 transition-all duration-500" />
+                {/* Label */}
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <span className="text-white text-sm font-semibold tracking-wide uppercase">
+                    {item.label}
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+
+            {/* Trailing spacer */}
+            <div className="shrink-0 w-[100px]" />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══════════════ SECTION 3 — SERVICES (Interactive List) ═══════════════ */}
+      <section className="py-28 lg:py-36 bg-background">
+        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+          <motion.span
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-[11px] font-medium tracking-[0.4em] text-teal uppercase block"
+          >
+            What We Offer
+          </motion.span>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-16"
+          >
+            Services
+          </motion.h2>
+
+          <div className="border-t border-dark/10">
+            {services.map((service, i) => (
+              <motion.div
+                key={service.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ delay: i * 0.06, ease: "easeOut", duration: 0.4 }}
+                onMouseEnter={() => setHoveredService(i)}
+                onMouseLeave={() => setHoveredService(null)}
+                className="group border-b border-dark/10 cursor-pointer"
+              >
+                <div className="py-6 lg:py-8 flex items-start lg:items-center justify-between gap-6 transition-all duration-300">
+                  <div className="flex items-start lg:items-center gap-6 lg:gap-10 flex-1">
+                    <span className="text-xs font-medium text-dark/30 mt-1 lg:mt-0 tabular-nums">
+                      0{i + 1}
+                    </span>
+                    <div className="flex-1">
+                      <h3 className="text-xl lg:text-2xl font-bold text-dark group-hover:text-teal transition-colors duration-300">
+                        {service.title}
+                      </h3>
+                      <motion.div
+                        initial={false}
+                        animate={{
+                          height: hoveredService === i ? "auto" : 0,
+                          opacity: hoveredService === i ? 1 : 0,
+                        }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
+                        className="overflow-hidden"
+                      >
+                        <p className="text-dark/50 text-sm leading-relaxed mt-3 max-w-xl">
+                          {service.desc}
+                        </p>
+                      </motion.div>
+                    </div>
+                  </div>
+                  <div className="shrink-0 mt-1 lg:mt-0">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-dark/10 group-hover:border-teal/30 group-hover:bg-teal/5 transition-all duration-300">
+                      <svg
+                        className="h-4 w-4 text-dark/30 group-hover:text-teal transition-all duration-300 group-hover:rotate-45"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
+                        />
+                      </svg>
                     </span>
                   </div>
                 </div>
@@ -275,7 +361,7 @@ export default function PhotographyPage() {
         </div>
       </section>
 
-      {/* Behind the Lens - Horizontal Timeline */}
+      {/* ═══════════════ SECTION 4 — PROCESS TIMELINE ═══════════════ */}
       <section className="py-28 lg:py-36 bg-dark-soft">
         <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
           <div className="text-center mb-20">
@@ -298,9 +384,9 @@ export default function PhotographyPage() {
             </motion.h2>
           </div>
 
-          {/* Timeline */}
+          {/* Horizontal timeline */}
           <div className="relative">
-            {/* Horizontal line */}
+            {/* Connecting line */}
             <div className="hidden lg:block absolute top-[38px] left-0 right-0 h-px bg-white/10" />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-8">
@@ -313,23 +399,18 @@ export default function PhotographyPage() {
                   transition={{ delay: i * 0.15, ease: "easeOut", duration: 0.5 }}
                   className="relative"
                 >
-                  {/* Number circle on timeline */}
                   <div className="flex items-center gap-5 mb-6">
                     <div className="relative z-10 flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-full border-2 border-teal/40 bg-dark-soft">
                       <span className="font-display text-2xl font-black text-teal-light">
                         {step.num}
                       </span>
                     </div>
-                    {/* Connector line on mobile */}
                     {i < processSteps.length - 1 && (
                       <div className="lg:hidden h-px flex-1 bg-white/10" />
                     )}
                   </div>
-
                   <h3 className="text-xl font-bold text-white mb-3">{step.title}</h3>
-                  <p className="text-white/40 leading-relaxed text-sm max-w-xs">
-                    {step.desc}
-                  </p>
+                  <p className="text-white/40 leading-relaxed text-sm max-w-xs">{step.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -337,7 +418,7 @@ export default function PhotographyPage() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* ═══════════════ SECTION 5 — CTA ═══════════════ */}
       <section className="py-28 lg:py-36 bg-teal text-white text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.05)_0%,transparent_70%)]" />
         <div className="relative z-10 mx-auto max-w-3xl px-6">
