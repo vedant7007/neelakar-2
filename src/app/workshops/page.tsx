@@ -72,11 +72,11 @@ export default function WorkshopsPage() {
             {workshops.map((w, i) => (
               <motion.div
                 key={w.title}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -30, filter: "blur(6px)" }}
                 whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.5 }}
-                whileHover={{ x: 4, transition: { duration: 0.2 } }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ delay: i * 0.08, duration: 0.6 }}
+                whileHover={{ x: 6, transition: { duration: 0.2 } }}
                 className="group relative overflow-hidden rounded-2xl bg-cream border border-warm-grey transition-all duration-300 hover:shadow-xl hover:border-primary/20 cursor-default"
               >
                 <div className="flex">

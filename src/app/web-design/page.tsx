@@ -56,23 +56,45 @@ export default function WebDesignPage() {
               </motion.div>
             </div>
 
-            {/* Decorative code block */}
-            <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 0.6 }} className="hidden lg:block">
-              <div className="rounded-2xl bg-white/[0.03] border border-white/[0.06] p-8 font-mono text-sm">
+            {/* Decorative code block — lines animate in one by one */}
+            <motion.div
+              initial={{ opacity: 0, x: 40, filter: "blur(8px)" }}
+              animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+              className="hidden lg:block"
+            >
+              <div className="rounded-2xl bg-white/[0.03] border border-white/[0.06] p-8 font-mono text-sm backdrop-blur-sm">
                 <div className="flex items-center gap-2 mb-6">
-                  <div className="h-3 w-3 rounded-full bg-red-400/40" />
-                  <div className="h-3 w-3 rounded-full bg-yellow-400/40" />
-                  <div className="h-3 w-3 rounded-full bg-green-400/40" />
+                  <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 2, repeat: Infinity, delay: 0 }} className="h-3 w-3 rounded-full bg-red-400/40" />
+                  <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 2, repeat: Infinity, delay: 0.3 }} className="h-3 w-3 rounded-full bg-yellow-400/40" />
+                  <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 2, repeat: Infinity, delay: 0.6 }} className="h-3 w-3 rounded-full bg-green-400/40" />
                   <span className="ml-3 text-xs text-white/20">your-brand.tsx</span>
                 </div>
                 <div className="space-y-2 text-white/30">
-                  <div><span className="text-primary/60">const</span> brand = <span className="text-teal-light/60">{`{`}</span></div>
-                  <div className="pl-4">design: <span className="text-primary-light/60">&quot;exceptional&quot;</span>,</div>
-                  <div className="pl-4">performance: <span className="text-teal-light/60">&quot;blazing&quot;</span>,</div>
-                  <div className="pl-4">conversion: <span className="text-primary/60">&quot;optimized&quot;</span>,</div>
-                  <div className="pl-4">seo: <span className="text-sage/60">&quot;first-page&quot;</span>,</div>
-                  <div><span className="text-teal-light/60">{`}`}</span>;</div>
-                  <div className="mt-4"><span className="text-primary/60">export default</span> brand;</div>
+                  {[
+                    { delay: 0.8, content: <><span className="text-primary/60">const</span> brand = <span className="text-teal-light/60">{`{`}</span></> },
+                    { delay: 1.0, content: <span className="pl-4">design: <span className="text-primary-light/60">&quot;exceptional&quot;</span>,</span> },
+                    { delay: 1.2, content: <span className="pl-4">performance: <span className="text-teal-light/60">&quot;blazing&quot;</span>,</span> },
+                    { delay: 1.4, content: <span className="pl-4">conversion: <span className="text-primary/60">&quot;optimized&quot;</span>,</span> },
+                    { delay: 1.6, content: <span className="pl-4">seo: <span className="text-sage/60">&quot;first-page&quot;</span>,</span> },
+                    { delay: 1.8, content: <><span className="text-teal-light/60">{`}`}</span>;</> },
+                    { delay: 2.2, content: <><span className="text-primary/60">export default</span> brand;</> },
+                  ].map((line, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: line.delay, duration: 0.3 }}
+                    >
+                      {line.content}
+                    </motion.div>
+                  ))}
+                  {/* Blinking cursor */}
+                  <motion.span
+                    animate={{ opacity: [1, 0, 1] }}
+                    transition={{ duration: 1, repeat: Infinity }}
+                    className="inline-block w-2 h-4 bg-teal-light/40 mt-2"
+                  />
                 </div>
               </div>
             </motion.div>

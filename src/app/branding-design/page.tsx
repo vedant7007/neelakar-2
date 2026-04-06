@@ -26,7 +26,12 @@ export default function BrandingDesignPage() {
       <section className="relative min-h-screen flex items-end overflow-hidden">
         <div className="absolute inset-0 grid lg:grid-cols-2">
           <div className="bg-cream" />
-          <div className="bg-primary hidden lg:block" />
+          <motion.div
+            initial={{ x: "100%" }}
+            animate={{ x: "0%" }}
+            transition={{ duration: 0.9, ease: "easeOut", delay: 0.2 }}
+            className="bg-primary hidden lg:block"
+          />
         </div>
 
         <div className="relative z-10 w-full mx-auto max-w-[90rem] px-6 lg:px-12 pb-16 lg:pb-24 pt-32">
@@ -71,8 +76,16 @@ export default function BrandingDesignPage() {
               </motion.div>
             </div>
             <div className="hidden lg:flex flex-col justify-end text-white">
-              <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 0.6 }}>
-                <div className="text-9xl font-display font-black opacity-20 leading-none">&amp;</div>
+              <motion.div
+                initial={{ opacity: 0, x: 40, filter: "blur(10px)" }}
+                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                transition={{ delay: 0.7, duration: 0.8 }}
+              >
+                <motion.div
+                  animate={{ rotate: [0, 2, -2, 0] }}
+                  transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                  className="text-9xl font-display font-black opacity-20 leading-none"
+                >&amp;</motion.div>
                 <p className="text-white/60 text-sm leading-relaxed max-w-sm mt-4">
                   Your brand is more than a logo. It&apos;s the feeling people get when they encounter you. We make sure that feeling is extraordinary.
                 </p>
@@ -157,6 +170,7 @@ export default function BrandingDesignPage() {
           <div className="space-y-0">
             {process.map((p, i) => (
               <motion.div
+                whileHover={{ x: 8 }}
                 key={p.step}
                 initial={{ opacity: 0, x: -30, filter: "blur(4px)" }}
                 whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
@@ -170,8 +184,13 @@ export default function BrandingDesignPage() {
                 <div className="lg:col-span-3">
                   <h3 className="text-xl font-bold text-white group-hover:text-primary-light transition-colors">{p.title}</h3>
                 </div>
-                <div className="lg:col-span-6 lg:col-start-6">
-                  <p className="text-sm text-white/50 leading-relaxed">{p.desc}</p>
+                <div className="lg:col-span-5 lg:col-start-6">
+                  <p className="text-sm text-white/50 leading-relaxed group-hover:text-white/70 transition-colors duration-500">{p.desc}</p>
+                </div>
+                <div className="lg:col-span-1 lg:col-start-12 flex items-center justify-end">
+                  <div className="h-8 w-8 rounded-full border border-white/[0.06] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:border-primary/30">
+                    <svg className="h-3 w-3 text-primary-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                  </div>
                 </div>
               </motion.div>
             ))}

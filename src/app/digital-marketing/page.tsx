@@ -70,10 +70,10 @@ export default function DigitalMarketingPage() {
             {channels.map((ch, i) => (
               <motion.div
                 key={ch.name}
-                initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
+                initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40, filter: "blur(6px)" }}
+                whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
                 className="group grid lg:grid-cols-12 gap-6 items-center rounded-2xl bg-background border border-warm-grey p-8 lg:p-10 transition-all duration-300 hover:shadow-xl hover:border-sage/30 hover:-translate-y-1"
               >
                 <div className="lg:col-span-3">
