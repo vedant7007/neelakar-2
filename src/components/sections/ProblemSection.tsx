@@ -84,14 +84,16 @@ export default function ProblemSection() {
               transition={{ duration: 0.7, delay: i * 0.15 }}
               className="group"
             >
-              <span className="font-display text-6xl lg:text-7xl font-black text-foreground/[0.04] group-hover:text-primary/[0.08] transition-colors duration-700">
-                {item.num}
-              </span>
-              <h3 className="font-display text-xl lg:text-2xl font-bold tracking-tight text-dark leading-tight -mt-4 whitespace-pre-line group-hover:text-primary transition-colors duration-500">
-                {item.title}
-              </h3>
-              <p className="mt-4 text-sm text-muted leading-[1.8]">{item.desc}</p>
-              <motion.div className="mt-6 h-[2px] w-0 group-hover:w-12 bg-primary/30 transition-all duration-700 rounded-full" />
+              <div className="rounded-2xl bg-white/70 backdrop-blur-sm border border-foreground/[0.04] p-8 transition-all duration-500 hover:bg-white hover:shadow-lg hover:shadow-black/[0.03] hover:border-foreground/[0.08]">
+                <span className="font-display text-5xl lg:text-6xl font-black text-foreground/[0.06] group-hover:text-primary/[0.12] transition-colors duration-700">
+                  {item.num}
+                </span>
+                <h3 className="font-display text-xl lg:text-2xl font-bold tracking-tight text-dark leading-tight -mt-2 whitespace-pre-line group-hover:text-primary transition-colors duration-500">
+                  {item.title}
+                </h3>
+                <p className="mt-4 text-sm text-muted leading-[1.8]">{item.desc}</p>
+                <div className="mt-6 h-[2px] w-0 group-hover:w-12 bg-primary/30 transition-all duration-700 rounded-full" />
+              </div>
             </motion.div>
           ))}
         </div>

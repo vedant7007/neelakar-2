@@ -133,7 +133,7 @@ export default function ServicesSection() {
                 onMouseEnter={() => setHoveredIndex(i)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 data-cursor-hover
-                className="group block border-b border-foreground/10 transition-colors hover:bg-cream/50"
+                className="group block border-b border-foreground/10 transition-colors hover:bg-cream/50 relative overflow-hidden shine-on-hover"
               >
                 <div className="py-8 lg:py-10 flex items-center gap-6 lg:gap-12">
                   {/* Number */}

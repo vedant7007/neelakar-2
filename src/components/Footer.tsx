@@ -33,8 +33,14 @@ export default function Footer() {
       style={{ y: footerY, opacity: footerOpacity }}
       className="bg-dark text-white relative overflow-hidden"
     >
-      {/* Gradient top line */}
-      <div className="h-px bg-gradient-to-r from-primary via-teal to-primary" />
+      {/* Animated gradient top line */}
+      <div className="h-px bg-gradient-to-r from-primary via-teal to-primary relative overflow-hidden">
+        <motion.div
+          animate={{ x: ["-100%", "100%"] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+          className="absolute inset-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+        />
+      </div>
 
       {/* Ambient glow */}
       <div className="absolute inset-0 pointer-events-none">
@@ -60,6 +66,15 @@ export default function Footer() {
             <p className="text-sm text-white/30 leading-relaxed max-w-xs">
               Crafting unbreakable digital presence through end-to-end mastery. Elevating brands with visuals and strategies that dominate.
             </p>
+
+            {/* Available badge */}
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/[0.04] border border-white/[0.06] px-4 py-2">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
+              </span>
+              <span className="text-[10px] text-white/40 tracking-wider uppercase">Available for projects</span>
+            </div>
 
             {/* Social */}
             <div className="mt-8 flex gap-2">
