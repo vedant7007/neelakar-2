@@ -33,9 +33,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Hide default cursor on desktop */
-@media (pointer: fine) {
-  * { cursor: none !important; }
+/* Hide default cursor on desktop only */
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: none; }
+  a, button, [data-cursor-hover] { cursor: none; }
 }
 
 ::selection {

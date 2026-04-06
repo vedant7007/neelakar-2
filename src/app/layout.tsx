@@ -39,7 +39,7 @@ export default function RootLayout({
       lang="en"
       className={`${dmSans.variable} ${playfair.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col font-sans antialiased cursor-none">
+      <body className="min-h-full flex flex-col font-sans antialiased">
         <LoadingScreen />
         <CustomCursor />
         <SmoothScroll />
