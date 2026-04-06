@@ -71,7 +71,7 @@ export default function CtaSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="mt-8 text-muted max-w-md mx-auto leading-relaxed"
+          className="mt-8 text-muted max-w-md mx-auto leading-relaxed bg-background/60 backdrop-blur-sm rounded-xl px-4 py-2"
         >
           Have a project in mind? We&apos;d love to hear about it. Reach out and let&apos;s bring your vision to life.
         </motion.p>

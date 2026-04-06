@@ -7,6 +7,8 @@ import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
 import LoadingScreen from "@/components/LoadingScreen";
 import PageTransition from "@/components/PageTransition";
+import ScrollProgress from "@/components/ScrollProgress";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -41,6 +43,8 @@ export default function RootLayout({
         <LoadingScreen />
         <CustomCursor />
         <SmoothScroll />
+        <ScrollProgress />
+        <ScrollToTop />
         <Navbar />
         <main className="flex-1">
           <PageTransition>{children}</PageTransition>

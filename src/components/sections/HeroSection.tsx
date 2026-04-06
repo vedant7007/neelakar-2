@@ -15,7 +15,7 @@ export default function HeroSection() {
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   const textScale = useTransform(scrollYProgress, [0, 0.5], [1, 0.85]);
 
-  // Mouse parallax for background elements
+  // Mouse parallax for gradient blobs only
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const smoothMouseX = useSpring(mouseX, { damping: 40, stiffness: 90 });
@@ -42,84 +42,40 @@ export default function HeroSection() {
       ref={containerRef}
       className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden bg-cream"
     >
-      {/* Interactive gradient blobs that follow mouse */}
+      {/* Mouse-reactive gradient blobs — subtle ambient light */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div
           style={{ x: bgX1, y: bgY1 }}
-          className="absolute top-[10%] left-[5%] w-[500px] h-[500px] rounded-full bg-teal/[0.07] blur-[120px]"
+          className="absolute top-[10%] left-[5%] w-[500px] h-[500px] rounded-full bg-teal/[0.06] blur-[120px]"
         />
         <motion.div
           style={{ x: bgX2, y: bgY2 }}
-          className="absolute top-[30%] right-[0%] w-[600px] h-[600px] rounded-full bg-primary/[0.06] blur-[140px]"
+          className="absolute top-[30%] right-[0%] w-[600px] h-[600px] rounded-full bg-primary/[0.05] blur-[140px]"
         />
         <motion.div
           style={{ x: bgX3, y: bgY3 }}
-          className="absolute bottom-[0%] left-[30%] w-[400px] h-[400px] rounded-full bg-yellow/[0.2] blur-[100px]"
+          className="absolute bottom-[0%] left-[30%] w-[400px] h-[400px] rounded-full bg-yellow/[0.15] blur-[100px]"
         />
-
-        {/* Floating geometric shapes that move with mouse */}
-        <motion.div
-          style={{ x: useTransform(smoothMouseX, [-1, 1], [-50, 50]), y: useTransform(smoothMouseY, [-1, 1], [-40, 40]) }}
-          className="absolute top-[15%] right-[12%]"
-        >
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className="w-20 h-20 rounded-2xl border border-teal/10 bg-teal/[0.03]"
-          />
-        </motion.div>
-        <motion.div
-          style={{ x: useTransform(smoothMouseX, [-1, 1], [30, -30]), y: useTransform(smoothMouseY, [-1, 1], [20, -20]) }}
-          className="absolute bottom-[25%] left-[8%]"
-        >
-          <motion.div
-            animate={{ rotate: -360 }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            className="w-14 h-14 rounded-full border border-primary/10 bg-primary/[0.03]"
-          />
-        </motion.div>
-        <motion.div
-          style={{ x: useTransform(smoothMouseX, [-1, 1], [-20, 20]), y: useTransform(smoothMouseY, [-1, 1], [-30, 30]) }}
-          className="absolute top-[60%] right-[25%]"
-        >
-          <div className="w-6 h-6 rounded-full bg-primary/[0.08]" />
-        </motion.div>
-        <motion.div
-          style={{ x: useTransform(smoothMouseX, [-1, 1], [15, -15]), y: useTransform(smoothMouseY, [-1, 1], [10, -10]) }}
-          className="absolute top-[25%] left-[35%]"
-        >
-          <div className="w-4 h-4 rounded-full bg-teal/[0.1]" />
-        </motion.div>
-        <motion.div
-          style={{ x: useTransform(smoothMouseX, [-1, 1], [-25, 25]), y: useTransform(smoothMouseY, [-1, 1], [20, -20]) }}
-          className="absolute bottom-[35%] right-[8%]"
-        >
-          <motion.div
-            animate={{ rotate: 180 }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="w-10 h-10 rotate-45 rounded-lg border border-primary/8"
-          />
-        </motion.div>
       </div>
 
-      {/* Noise texture */}
+      {/* Subtle noise texture */}
       <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{
         backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")`
       }} />
 
-      {/* Content with scroll parallax */}
+      {/* Content */}
       <motion.div
         style={{ y, opacity, scale: textScale }}
         className="relative z-10 mx-auto w-full max-w-[90rem] px-6 lg:px-12"
       >
         <div className="flex flex-col items-center text-center">
-          {/* Badge */}
+          {/* Badge with background */}
           <motion.div
             initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ delay: 2.9, duration: 0.8 }}
           >
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-foreground/[0.06] bg-white/70 backdrop-blur-sm px-5 py-2 text-[11px] font-medium tracking-[0.3em] text-muted uppercase shadow-sm">
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-foreground/[0.08] bg-white/80 backdrop-blur-sm px-5 py-2.5 text-[11px] font-medium tracking-[0.3em] text-muted uppercase shadow-sm">
               <motion.span
                 animate={{ scale: [1, 1.3, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
@@ -129,7 +85,7 @@ export default function HeroSection() {
             </span>
           </motion.div>
 
-          {/* Giant headline with blur-in animation */}
+          {/* Giant headline */}
           <div className="mt-10 lg:mt-14 space-y-1">
             <div className="overflow-hidden">
               <motion.h1
@@ -163,15 +119,17 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Subtitle with blur-in */}
-          <motion.p
+          {/* Subtitle with semi-transparent bg for readability */}
+          <motion.div
             initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ delay: 3.5, duration: 0.7 }}
-            className="mt-8 text-muted leading-relaxed max-w-md text-base lg:text-lg"
+            className="mt-8"
           >
-            Elevating brands through visuals, strategy, and creative excellence that dominates every landscape.
-          </motion.p>
+            <p className="text-muted leading-relaxed max-w-md text-base lg:text-lg bg-cream/60 backdrop-blur-sm rounded-2xl px-6 py-3">
+              Elevating brands through visuals, strategy, and creative excellence that dominates every landscape.
+            </p>
+          </motion.div>
 
           {/* CTAs */}
           <motion.div
@@ -201,7 +159,7 @@ export default function HeroSection() {
               <a
                 href="#services"
                 data-cursor-hover
-                className="group inline-flex items-center gap-2.5 rounded-full border border-foreground/10 px-7 py-4 text-sm font-medium text-foreground tracking-wide transition-all duration-300 hover:bg-foreground hover:text-white hover:border-foreground"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-foreground/10 bg-white/60 backdrop-blur-sm px-7 py-4 text-sm font-medium text-foreground tracking-wide transition-all duration-300 hover:bg-foreground hover:text-white hover:border-foreground"
               >
                 Explore Services
                 <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -210,6 +168,21 @@ export default function HeroSection() {
               </a>
             </MagneticButton>
           </motion.div>
+
+          {/* Trusted by strip */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 4.2, duration: 0.8 }}
+            className="mt-16 flex items-center gap-8 bg-white/50 backdrop-blur-sm rounded-full px-8 py-3 border border-foreground/[0.04]"
+          >
+            <span className="text-[10px] text-muted/60 tracking-[0.2em] uppercase">Trusted by</span>
+            <div className="flex items-center gap-6">
+              {["Luxe Gems", "Verve Couture", "Bloom Events"].map((name) => (
+                <span key={name} className="text-[11px] font-medium text-foreground/30 tracking-wider">{name}</span>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </motion.div>
 
@@ -217,7 +190,7 @@ export default function HeroSection() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 4.2 }}
+        transition={{ delay: 4.4 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
       >
         <motion.div

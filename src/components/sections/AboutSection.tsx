@@ -82,7 +82,7 @@ export default function AboutSection() {
           {/* Right — Content with parallax */}
           <motion.div
             style={{ y: textY }}
-            className="lg:col-span-6 lg:col-start-7"
+            className="lg:col-span-6 lg:col-start-7 bg-cream/80 backdrop-blur-sm rounded-3xl p-8 lg:p-12 border border-foreground/[0.03]"
           >
             <motion.span
               initial={{ opacity: 0, filter: "blur(4px)" }}
