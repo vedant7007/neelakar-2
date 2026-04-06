@@ -31,7 +31,7 @@ export default function DigitalMarketingPage() {
         </div>
 
         <div className="relative z-10 w-full mx-auto max-w-[90rem] px-6 lg:px-12 pb-16 lg:pb-24 pt-32">
-          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[11px] font-medium tracking-[0.4em] text-sage uppercase">Growth Strategy</motion.span>
+          <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} className="text-[11px] font-medium tracking-[0.4em] text-sage uppercase">Growth Strategy</motion.span>
 
           <div className="overflow-hidden mt-4">
             <motion.h1 initial={{ y: 100 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }} className="font-display text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-dark leading-[0.9]">
@@ -42,7 +42,7 @@ export default function DigitalMarketingPage() {
             </motion.h1>
           </div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="mt-8 grid lg:grid-cols-2 gap-8 items-end border-t border-foreground/10 pt-8">
+          <motion.div initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ delay: 0.4 }} className="mt-8 grid lg:grid-cols-2 gap-8 items-end border-t border-foreground/10 pt-8">
             <p className="text-muted leading-relaxed max-w-md">
               Data-driven strategies that don&apos;t just get eyeballs — they convert. We turn your digital channels into a predictable, scalable growth engine.
             </p>
@@ -61,8 +61,8 @@ export default function DigitalMarketingPage() {
       {/* Channels - Each with its own stat */}
       <section className="py-28 lg:py-36 bg-cream noise-bg">
         <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
-          <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-sage uppercase">Channels</motion.span>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-16">
+          <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-sage uppercase">Channels</motion.span>
+          <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-16">
             Strategies that <span className="italic text-sage">perform.</span>
           </motion.h2>
 
@@ -70,8 +70,8 @@ export default function DigitalMarketingPage() {
             {channels.map((ch, i) => (
               <motion.div
                 key={ch.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
                 className="group grid lg:grid-cols-12 gap-6 items-center rounded-2xl bg-background border border-warm-grey p-8 lg:p-10 transition-all duration-300 hover:shadow-xl hover:border-sage/30 hover:-translate-y-1"
@@ -112,10 +112,10 @@ export default function DigitalMarketingPage() {
       {/* CTA */}
       <section className="py-28 lg:py-36 bg-sage text-white text-center">
         <div className="mx-auto max-w-3xl px-6">
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="font-display text-4xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
+          <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} className="font-display text-4xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
             Ready to <span className="italic">dominate</span> your market?
           </motion.h2>
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="mt-10 flex flex-wrap justify-center gap-4">
+          <motion.div initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="mt-10 flex flex-wrap justify-center gap-4">
             <a href="https://wa.me/+917330792205" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 rounded-full bg-white text-sage px-8 py-4 text-sm font-semibold transition-all hover:bg-dark hover:text-white hover:shadow-2xl">
               Start Growing
               <svg className="h-4 w-4 transition-transform group-hover:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>

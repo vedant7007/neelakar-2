@@ -16,7 +16,14 @@
       "Bash(cp -r /tmp/neelakar-site/src .)",
       "Bash(cp -r /tmp/neelakar-site/public .)",
       "Bash(npm install:*)",
-      "Bash(find src:*)"
+      "Bash(find src:*)",
+      "Bash(npm i:*)",
+      "Bash(vercel:*)",
+      "Bash(taskkill //F //IM node.exe)",
+      "Bash(claude mcp:*)",
+      "Bash(curl:*)",
+      "Bash(rm -rf .next)",
+      "Bash(sed:*)"
     ]
   }
 }
