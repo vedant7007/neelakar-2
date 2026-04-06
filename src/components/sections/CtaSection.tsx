@@ -20,11 +20,17 @@ export default function CtaSection() {
     <section className="relative py-32 lg:py-44 bg-background overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent" />
 
-      {/* Giant background text */}
+      {/* Background text */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <span className="font-display text-[18vw] font-black text-foreground/[0.015] tracking-tighter whitespace-nowrap select-none">
+        <span className="font-display text-[15vw] font-black text-foreground/[0.015] tracking-tighter whitespace-nowrap select-none">
           LET&apos;S CREATE
         </span>
+      </div>
+
+      {/* Ambient blobs */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-[20%] left-[20%] w-[300px] h-[300px] rounded-full bg-primary/[0.03] blur-[100px]" />
+        <div className="absolute bottom-[20%] right-[20%] w-[250px] h-[250px] rounded-full bg-teal/[0.03] blur-[80px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl px-6 text-center lg:px-8">
@@ -34,15 +40,15 @@ export default function CtaSection() {
           viewport={{ once: true }}
           className="mb-8"
         >
-          <span className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.4em] text-primary uppercase">
+          <span className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.4em] text-primary uppercase bg-white/60 backdrop-blur-sm rounded-full px-4 py-2 border border-foreground/[0.04]">
             <span className="h-1 w-1 rounded-full bg-primary animate-pulse" />
             Ready?
           </span>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
@@ -50,13 +56,13 @@ export default function CtaSection() {
             Let&apos;s build something
           </h2>
           {/* Rotating word */}
-          <div className="h-[1.2em] overflow-hidden mt-2 font-display text-4xl sm:text-5xl lg:text-7xl xl:text-[5.5rem] font-black tracking-tight">
+          <div className="h-[1.3em] overflow-hidden mt-2 font-display text-4xl sm:text-5xl lg:text-7xl xl:text-[5.5rem] font-black tracking-tight">
             <AnimatePresence mode="wait">
               <motion.span
                 key={wordIndex}
-                initial={{ y: 60, opacity: 0, rotateX: 45 }}
-                animate={{ y: 0, opacity: 1, rotateX: 0 }}
-                exit={{ y: -60, opacity: 0, rotateX: -45 }}
+                initial={{ y: 80, opacity: 0, filter: "blur(6px)" }}
+                animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                exit={{ y: -80, opacity: 0, filter: "blur(6px)" }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
                 className="block italic gradient-text"
               >
@@ -67,11 +73,11 @@ export default function CtaSection() {
         </motion.div>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="mt-8 text-muted max-w-md mx-auto leading-relaxed bg-background/60 backdrop-blur-sm rounded-xl px-4 py-2"
+          className="mt-8 text-muted max-w-md mx-auto leading-relaxed bg-background/60 backdrop-blur-sm rounded-xl px-5 py-3"
         >
           Have a project in mind? We&apos;d love to hear about it. Reach out and let&apos;s bring your vision to life.
         </motion.p>
@@ -103,7 +109,7 @@ export default function CtaSection() {
           <a
             href="mailto:hello@neelakar.com"
             data-cursor-hover
-            className="text-sm font-medium text-muted hover:text-foreground transition-colors"
+            className="text-sm font-medium text-muted hover:text-foreground transition-colors bg-white/50 backdrop-blur-sm rounded-full px-6 py-3 border border-foreground/[0.04] hover:border-foreground/[0.1]"
           >
             hello@neelakar.com
           </a>

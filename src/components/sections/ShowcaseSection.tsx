@@ -31,16 +31,79 @@ const showcaseItems = [
   },
 ];
 
-export default function ShowcaseSection() {
-  // This container's height = number of items * 100vh
-  // Each image sticks while the next one scrolls up OVER it
-  const containerRef = useRef<HTMLDivElement>(null);
+function ScrollCard({ item, index }: { item: typeof showcaseItems[0]; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  // Image grows from small rounded to larger as it enters
+  const scale = useTransform(scrollYProgress, [0, 0.25, 0.5], [0.7, 0.95, 1]);
+  const borderRadius = useTransform(scrollYProgress, [0, 0.3], ["32px", "16px"]);
+  const imgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.25, 1.05, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [0, 1, 1, 0.6]);
+  const y = useTransform(scrollYProgress, [0, 0.3], [80, 0]);
+
+  // Alternate left/right positioning
+  const isEven = index % 2 === 0;
 
   return (
-    <section className="bg-cream relative">
-      <div className="mx-auto max-w-[90rem] px-6 lg:px-12 pt-28 lg:pt-36">
+    <motion.div
+      ref={ref}
+      style={{ opacity, y }}
+      className={`flex ${isEven ? "justify-start" : "justify-end"}`}
+    >
+      <div className={`w-full ${isEven ? "lg:w-[75%]" : "lg:w-[70%]"}`}>
+        {/* Image */}
+        <motion.div
+          style={{ scale, borderRadius }}
+          className="relative aspect-[16/10] overflow-hidden shadow-xl shadow-dark/5 group will-change-transform"
+          data-cursor-hover
+        >
+          <motion.div style={{ scale: imgScale }} className="absolute inset-0">
+            <Image src={item.src} alt={item.label} fill unoptimized className="object-cover transition-all duration-700 group-hover:scale-105" />
+          </motion.div>
+
+          {/* Overlay on hover */}
+          <div className="absolute inset-0 bg-gradient-to-t from-dark/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+          {/* Number watermark */}
+          <div className="absolute top-4 right-6 font-display text-6xl lg:text-8xl font-black text-white/[0.06] leading-none pointer-events-none">
+            {String(index + 1).padStart(2, "0")}
+          </div>
+
+          {/* Hover content */}
+          <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-8 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+            <span className="text-[10px] tracking-[0.3em] text-white/60 uppercase">{item.category}</span>
+            <h3 className="text-lg lg:text-xl font-bold text-white mt-1">{item.label}</h3>
+          </div>
+        </motion.div>
+
+        {/* Caption below */}
+        <div className="mt-5 flex items-center justify-between px-1">
+          <div>
+            <span className="text-[10px] tracking-[0.3em] text-muted uppercase">{item.category}</span>
+            <h3 className="text-lg font-bold text-dark mt-0.5 font-display">{item.label}</h3>
+            <p className="text-sm text-muted mt-1">{item.desc}</p>
+          </div>
+          <div className="h-10 w-10 rounded-full border border-foreground/10 flex items-center justify-center hover:bg-dark hover:border-dark hover:text-white text-muted transition-all duration-300 shrink-0" data-cursor-hover>
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export default function ShowcaseSection() {
+  return (
+    <section className="py-28 lg:py-36 bg-cream relative overflow-hidden">
+      <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
         {/* Header */}
-        <div className="text-center mb-20">
+        <div className="text-center mb-16 lg:mb-24">
           <motion.span
             initial={{ opacity: 0, filter: "blur(4px)" }}
             whileInView={{ opacity: 1, filter: "blur(0px)" }}
@@ -59,105 +122,14 @@ export default function ShowcaseSection() {
             Our latest <span className="italic gradient-text">creations.</span>
           </motion.h2>
         </div>
-      </div>
 
-      {/* Sticky stacking cards — each card is sticky, next card scrolls OVER it */}
-      <div ref={containerRef}>
-        {showcaseItems.map((item, i) => (
-          <StickyCard key={item.label} item={item} index={i} total={showcaseItems.length} />
-        ))}
+        {/* Alternating scroll cards — NOT full screen */}
+        <div className="space-y-16 lg:space-y-24">
+          {showcaseItems.map((item, i) => (
+            <ScrollCard key={item.label} item={item} index={i} />
+          ))}
+        </div>
       </div>
-
-      <div className="h-[10vh]" />
     </section>
-  );
-}
-
-function StickyCard({ item, index, total }: {
-  item: typeof showcaseItems[0]; index: number; total: number;
-}) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start start", "end start"],
-  });
-
-  // As user scrolls past this card, it scales down slightly and dims
-  // giving the illusion that the next card is emerging from behind it
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.88]);
-  const brightness = useTransform(scrollYProgress, [0, 1], [1, 0.5]);
-  const borderRadius = useTransform(scrollYProgress, [0, 0.5], ["0px", "24px"]);
-
-  // Parallax on the inner image
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
-
-  // The last card doesn't need to shrink
-  const isLast = index === total - 1;
-
-  return (
-    <div
-      ref={cardRef}
-      className="h-screen"
-      style={{ zIndex: index }}
-    >
-      <motion.div
-        style={{
-          scale: isLast ? 1 : scale,
-          borderRadius,
-        }}
-        className="sticky top-0 h-screen w-full overflow-hidden"
-      >
-        <div className="absolute inset-0">
-          {/* Use a subscription-based approach for brightness */}
-          <BrightnessOverlay brightness={brightness} isLast={isLast} />
-
-          {/* Parallax image */}
-          <motion.div style={{ y: imgY }} className="absolute inset-[-15%]">
-            <Image
-              src={item.src}
-              alt={item.label}
-              fill
-              unoptimized
-              className="object-cover"
-            />
-          </motion.div>
-
-          {/* Dark gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-dark/20 to-transparent" />
-          <div className="absolute inset-0 bg-dark/10" />
-        </div>
-
-        {/* Content at bottom */}
-        <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-16 z-10">
-          <div className="mx-auto max-w-[90rem] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div>
-              <span className="text-[10px] tracking-[0.3em] text-white/50 uppercase">{item.category}</span>
-              <h3 className="font-display text-3xl lg:text-5xl font-bold text-white mt-2 tracking-tight">{item.label}</h3>
-              <p className="text-sm text-white/50 mt-2 max-w-md">{item.desc}</p>
-            </div>
-
-            <div className="flex items-center gap-6">
-              <span className="font-display text-7xl lg:text-9xl font-black text-white/[0.08] leading-none">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
-// Component to handle brightness overlay since we can't use motion values directly in filter
-function BrightnessOverlay({ brightness, isLast }: { brightness: MotionValue<number>; isLast: boolean }) {
-  const opacity = useTransform(brightness, [1, 0.5], [0, 0.5]);
-
-  if (isLast) return null;
-
-  return (
-    <motion.div
-      style={{ opacity }}
-      className="absolute inset-0 bg-black z-10 pointer-events-none"
-    />
   );
 }

@@ -135,9 +135,12 @@ export default function ServicesSection() {
                 data-cursor-hover
                 className="group block border-b border-foreground/10 transition-colors hover:bg-cream/50 relative overflow-hidden shine-on-hover"
               >
+                {/* Left accent line */}
+                <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-primary scale-y-0 group-hover:scale-y-100 transition-transform duration-500 origin-top" />
+
                 <div className="py-8 lg:py-10 flex items-center gap-6 lg:gap-12">
                   {/* Number */}
-                  <span className="text-xs font-medium text-muted/30 tracking-wider w-8 shrink-0 group-hover:text-primary transition-colors duration-500">
+                  <span className="text-xs font-medium text-muted/30 tracking-wider w-8 shrink-0 group-hover:text-primary transition-colors duration-500 font-display">
                     {service.number}
                   </span>
 

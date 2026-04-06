@@ -110,7 +110,7 @@ export default function PhotographyPage() {
         {/* Gradient layers */}
         <div className="absolute inset-0 bg-gradient-to-br from-dark via-dark-soft to-teal-dark/20" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(62,117,135,0.15)_0%,transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,transparent_40%,rgba(0,0,0,0.6)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,transparent_40%,rgba(27,42,51,0.7)_100%)]" />
 
         {/* Mouse trail — rendered as fixed overlay */}
 
