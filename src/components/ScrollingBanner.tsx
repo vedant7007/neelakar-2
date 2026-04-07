@@ -38,7 +38,7 @@ export default function ScrollingBanner({
         {[...Array(4)].map((_, i) => (
           <span
             key={i}
-            className={`font-display text-6xl lg:text-8xl xl:text-[8rem] font-black tracking-tighter mr-8 lg:mr-16 shrink-0 ${
+            className={`font-display text-4xl sm:text-6xl lg:text-8xl xl:text-[8rem] font-black tracking-tighter mr-4 sm:mr-8 lg:mr-16 shrink-0 ${
               outline
                 ? "text-transparent [-webkit-text-stroke:1.5px_rgba(26,26,26,0.1)]"
                 : "text-foreground/[0.04]"

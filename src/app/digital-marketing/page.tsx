@@ -30,11 +30,11 @@ export default function DigitalMarketingPage() {
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(to right, #1a1a1a 1px, transparent 1px), linear-gradient(to bottom, #1a1a1a 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
         </div>
 
-        <div className="relative z-10 w-full mx-auto max-w-[90rem] px-6 lg:px-12 pb-16 lg:pb-24 pt-32">
+        <div className="relative z-10 w-full mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12 pb-16 lg:pb-24 pt-28 sm:pt-32">
           <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} className="text-[11px] font-medium tracking-[0.4em] text-sage uppercase">Growth Strategy</motion.span>
 
           <div className="overflow-hidden mt-4">
-            <motion.h1 initial={{ y: 100 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }} className="font-display text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-dark leading-[0.9]">
+            <motion.h1 initial={{ y: 100 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }} className="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-dark leading-[0.9]">
               Digital
               <br />
               <span className="italic text-sage">Marketing</span>
@@ -59,8 +59,8 @@ export default function DigitalMarketingPage() {
       </section>
 
       {/* Channels - Each with its own stat */}
-      <section className="py-28 lg:py-36 bg-cream noise-bg">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+      <section className="py-20 sm:py-28 lg:py-36 bg-cream noise-bg">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-sage uppercase">Channels</motion.span>
           <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-16">
             Strategies that <span className="italic text-sage">perform.</span>
@@ -74,7 +74,7 @@ export default function DigitalMarketingPage() {
                 whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ delay: i * 0.1, duration: 0.6 }}
-                className="group grid lg:grid-cols-12 gap-6 items-center rounded-2xl bg-background border border-warm-grey p-8 lg:p-10 transition-all duration-300 hover:shadow-xl hover:border-sage/30 hover:-translate-y-1"
+                className="group grid lg:grid-cols-12 gap-4 sm:gap-6 items-center rounded-2xl bg-background border border-warm-grey p-5 sm:p-8 lg:p-10 transition-all duration-300 hover:shadow-xl hover:border-sage/30 hover:-translate-y-1"
               >
                 <div className="lg:col-span-3">
                   <h3 className="text-xl font-bold text-dark group-hover:text-sage transition-colors">{ch.name}</h3>
@@ -98,8 +98,8 @@ export default function DigitalMarketingPage() {
       </section>
 
       {/* Also includes */}
-      <section className="py-20 bg-background">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+      <section className="py-16 sm:py-20 bg-background">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-xs font-medium text-muted tracking-wider uppercase mr-4">Also includes:</span>
             {extras.map((e) => (
@@ -110,7 +110,7 @@ export default function DigitalMarketingPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-28 lg:py-36 bg-sage text-white text-center">
+      <section className="py-20 sm:py-28 lg:py-36 bg-sage text-white text-center">
         <div className="mx-auto max-w-3xl px-6">
           <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} className="font-display text-4xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
             Ready to <span className="italic">dominate</span> your market?

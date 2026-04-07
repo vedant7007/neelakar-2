@@ -84,14 +84,14 @@ export default function LoadingScreen() {
             </motion.div>
 
             {/* NEELAKAR text */}
-            <div className="flex items-center gap-[2px] overflow-hidden">
+            <div className="flex items-center gap-[1px] sm:gap-[2px] overflow-hidden">
               {"NEELAKAR".split("").map((letter, i) => (
                 <motion.span
                   key={i}
                   initial={{ y: 50, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: i * 0.05 + 0.3, duration: 0.4, ease: "easeOut" }}
-                  className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-[0.08em] inline-block"
+                  className="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-[0.04em] sm:tracking-[0.08em] inline-block"
                 >
                   {letter}
                 </motion.span>
@@ -109,12 +109,12 @@ export default function LoadingScreen() {
             </motion.span>
 
             {/* Counter + progress at bottom */}
-            <div className="absolute bottom-[15%] left-0 right-0 px-8 lg:px-16 flex items-end justify-between">
+            <div className="absolute bottom-[15%] left-0 right-0 px-4 sm:px-8 lg:px-16 flex items-end justify-between">
               <motion.span
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
-                className="font-display text-5xl lg:text-7xl font-black text-white/[0.03] tabular-nums leading-none"
+                className="font-display text-3xl sm:text-5xl lg:text-7xl font-black text-white/[0.03] tabular-nums leading-none"
               >
                 {String(Math.min(count, 100)).padStart(3, "0")}
               </motion.span>

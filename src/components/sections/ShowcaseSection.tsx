@@ -52,7 +52,7 @@ function ScrollCard({ item, index }: { item: typeof showcaseItems[0]; index: num
     <motion.div
       ref={ref}
       style={{ opacity, y }}
-      className={`flex ${isEven ? "justify-start" : "justify-end"}`}
+      className={`flex justify-start ${isEven ? "lg:justify-start" : "lg:justify-end"}`}
     >
       <div className={`w-full ${isEven ? "lg:w-[75%]" : "lg:w-[70%]"}`}>
         {/* Image */}
@@ -100,8 +100,8 @@ function ScrollCard({ item, index }: { item: typeof showcaseItems[0]; index: num
 
 export default function ShowcaseSection() {
   return (
-    <section className="py-28 lg:py-36 bg-cream relative overflow-hidden">
-      <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+    <section className="py-20 sm:py-28 lg:py-36 bg-cream relative overflow-hidden">
+      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
         {/* Header */}
         <div className="text-center mb-16 lg:mb-24">
           <motion.span
@@ -124,7 +124,7 @@ export default function ShowcaseSection() {
         </div>
 
         {/* Alternating scroll cards — NOT full screen */}
-        <div className="space-y-16 lg:space-y-24">
+        <div className="space-y-12 sm:space-y-16 lg:space-y-24">
           {showcaseItems.map((item, i) => (
             <ScrollCard key={item.label} item={item} index={i} />
           ))}

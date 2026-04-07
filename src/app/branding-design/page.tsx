@@ -34,7 +34,7 @@ export default function BrandingDesignPage() {
           />
         </div>
 
-        <div className="relative z-10 w-full mx-auto max-w-[90rem] px-6 lg:px-12 pb-16 lg:pb-24 pt-32">
+        <div className="relative z-10 w-full mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12 pb-16 lg:pb-24 pt-28 sm:pt-32">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-end">
             <div>
               <motion.span
@@ -50,7 +50,7 @@ export default function BrandingDesignPage() {
                   initial={{ y: 100 }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.7, ease: "easeOut" }}
-                  className="font-display text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-dark leading-[0.9]"
+                  className="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-dark leading-[0.9]"
                 >
                   Branding
                   <br />
@@ -96,8 +96,8 @@ export default function BrandingDesignPage() {
       </section>
 
       {/* What We Craft - 2-column sticky scroll */}
-      <section className="py-28 lg:py-36 bg-background">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+      <section className="py-20 sm:py-28 lg:py-36 bg-background">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
             {/* Left - Sticky heading */}
             <div className="lg:sticky lg:top-32 lg:self-start">
@@ -158,8 +158,8 @@ export default function BrandingDesignPage() {
       </section>
 
       {/* Process - Timeline style */}
-      <section className="py-28 lg:py-36 bg-dark text-white noise-bg">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+      <section className="py-20 sm:py-28 lg:py-36 bg-dark text-white noise-bg">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-primary-light uppercase">
             Our Process
           </motion.span>
@@ -199,7 +199,7 @@ export default function BrandingDesignPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-28 lg:py-36 bg-primary text-white text-center">
+      <section className="py-20 sm:py-28 lg:py-36 bg-primary text-white text-center">
         <div className="mx-auto max-w-3xl px-6">
           <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} className="font-display text-4xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
             Ready to build a brand that <span className="italic">lasts?</span>

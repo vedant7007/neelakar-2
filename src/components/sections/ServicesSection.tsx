@@ -66,7 +66,7 @@ export default function ServicesSection() {
   }, [mouseX, mouseY]);
 
   return (
-    <section id="services" className="py-32 lg:py-44 bg-background relative">
+    <section id="services" className="py-20 sm:py-32 lg:py-44 bg-background relative">
       <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 lg:mb-24">
@@ -145,7 +145,7 @@ export default function ServicesSection() {
                   </span>
 
                   {/* Title */}
-                  <h3 className="font-display text-2xl lg:text-4xl xl:text-5xl font-bold tracking-tight text-dark group-hover:text-primary transition-colors duration-500 flex-1">
+                  <h3 className="font-display text-xl sm:text-2xl lg:text-4xl xl:text-5xl font-bold tracking-tight text-dark group-hover:text-primary transition-colors duration-500 flex-1">
                     {service.title}
                   </h3>
 
@@ -159,7 +159,7 @@ export default function ServicesSection() {
                   </div>
 
                   {/* Arrow */}
-                  <div className="shrink-0 h-12 w-12 lg:h-14 lg:w-14 rounded-full border border-foreground/10 flex items-center justify-center transition-all duration-500 group-hover:bg-dark group-hover:border-dark group-hover:scale-110">
+                  <div className="shrink-0 h-10 w-10 sm:h-12 sm:w-12 lg:h-14 lg:w-14 rounded-full border border-foreground/10 flex items-center justify-center transition-all duration-500 group-hover:bg-dark group-hover:border-dark group-hover:scale-110">
                     <svg
                       className="h-4 w-4 lg:h-5 lg:w-5 text-muted transition-all duration-500 group-hover:text-white group-hover:rotate-[-45deg]"
                       fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}

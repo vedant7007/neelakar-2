@@ -17,7 +17,7 @@ export default function CtaSection() {
   }, []);
 
   return (
-    <section className="relative py-32 lg:py-44 bg-background overflow-hidden">
+    <section className="relative py-20 sm:py-32 lg:py-44 bg-background overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent" />
 
       {/* Background text */}
@@ -33,7 +33,7 @@ export default function CtaSection() {
         <div className="absolute bottom-[20%] right-[20%] w-[250px] h-[250px] rounded-full bg-teal/[0.03] blur-[80px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-5xl px-6 text-center lg:px-8">
+      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 text-center lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -87,7 +87,7 @@ export default function CtaSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+          className="mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4"
         >
           <MagneticButton strength={0.25}>
             <a

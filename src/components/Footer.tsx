@@ -48,8 +48,8 @@ export default function Footer() {
         <div className="absolute bottom-0 right-[20%] w-[250px] h-[250px] rounded-full bg-primary/[0.04] blur-[80px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[90rem] px-6 lg:px-12 py-20 lg:py-28">
-        <div className="grid gap-16 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12 py-16 sm:py-20 lg:py-28">
+        <div className="grid gap-10 sm:gap-16 lg:grid-cols-12">
           {/* Brand — 5 cols */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3 mb-6">

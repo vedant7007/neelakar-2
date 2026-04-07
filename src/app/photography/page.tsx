@@ -114,7 +114,7 @@ export default function PhotographyPage() {
 
         {/* Mouse trail — rendered as fixed overlay */}
 
-        <div className="relative z-10 w-full mx-auto max-w-[90rem] px-6 lg:px-12 py-40 lg:py-52">
+        <div className="relative z-10 w-full mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12 py-32 sm:py-40 lg:py-52">
           <div className="max-w-5xl">
             <motion.div
               initial={{ opacity: 0 }}
@@ -133,7 +133,7 @@ export default function PhotographyPage() {
                 initial={{ y: 120 }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
-                className="font-display text-6xl lg:text-8xl xl:text-[10rem] font-black tracking-tight text-white leading-[0.85]"
+                className="font-display text-4xl sm:text-6xl lg:text-8xl xl:text-[10rem] font-black tracking-tight text-white leading-[0.85]"
               >
                 Photography
                 <br />
@@ -255,7 +255,7 @@ export default function PhotographyPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: i * 0.06, ease: "easeOut", duration: 0.5 }}
-                className="group relative shrink-0 w-[400px] lg:w-[500px] h-[350px] lg:h-[450px] rounded-2xl overflow-hidden cursor-pointer"
+                className="group relative shrink-0 w-[280px] sm:w-[400px] lg:w-[500px] h-[250px] sm:h-[350px] lg:h-[450px] rounded-2xl overflow-hidden cursor-pointer"
                 data-cursor-hover
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
               >
@@ -285,8 +285,8 @@ export default function PhotographyPage() {
       </section>
 
       {/* ═══════════════ SECTION 3 — SERVICES (Interactive List) ═══════════════ */}
-      <section className="py-28 lg:py-36 bg-background">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+      <section className="py-20 sm:py-28 lg:py-36 bg-background">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <motion.span
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -366,8 +366,8 @@ export default function PhotographyPage() {
       </section>
 
       {/* ═══════════════ SECTION 4 — PROCESS TIMELINE ═══════════════ */}
-      <section className="py-28 lg:py-36 bg-dark-soft">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+      <section className="py-20 sm:py-28 lg:py-36 bg-dark-soft">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <div className="text-center mb-20">
             <motion.span
               initial={{ opacity: 0 }}
@@ -423,7 +423,7 @@ export default function PhotographyPage() {
       </section>
 
       {/* ═══════════════ SECTION 5 — CTA ═══════════════ */}
-      <section className="py-28 lg:py-36 bg-teal text-white text-center relative overflow-hidden">
+      <section className="py-20 sm:py-28 lg:py-36 bg-teal text-white text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.05)_0%,transparent_70%)]" />
         <div className="relative z-10 mx-auto max-w-3xl px-6">
           <motion.h2

@@ -128,7 +128,7 @@ export default function Navbar() {
             transition={{ duration: 0.3 }}
             className="fixed inset-0 z-40 bg-cream"
           >
-            <div className="flex flex-col justify-center items-start px-10 h-full">
+            <div className="flex flex-col justify-center items-start px-6 sm:px-10 h-full">
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.href}
@@ -139,7 +139,7 @@ export default function Navbar() {
                 >
                   <Link
                     href={link.href}
-                    className={`block py-3 font-display text-4xl font-bold italic transition-colors hover:text-primary ${
+                    className={`block py-3 font-display text-3xl sm:text-4xl font-bold italic transition-colors hover:text-primary ${
                       pathname === link.href ? "text-primary" : "text-dark"
                     }`}
                   >
