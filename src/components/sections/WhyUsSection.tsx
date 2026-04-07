@@ -66,7 +66,7 @@ export default function WhyUsSection() {
   return (
     <section ref={sectionRef} className="relative overflow-hidden">
       {/* Stats band with glassmorphism */}
-      <div className="relative py-24 lg:py-32 bg-dark noise-bg overflow-hidden">
+      <div className="relative py-16 sm:py-24 lg:py-32 bg-dark noise-bg overflow-hidden">
         {/* Animated gradient orbs behind */}
         <div className="absolute inset-0 pointer-events-none">
           <motion.div
@@ -100,8 +100,8 @@ export default function WhyUsSection() {
                 className="relative group"
               >
                 {/* Glassmorphism card */}
-                <div className="rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/[0.06] p-8 text-center transition-all duration-500 hover:bg-white/[0.08] hover:border-white/[0.12] hover:shadow-2xl hover:shadow-white/[0.02] hover:-translate-y-1">
-                  <div className={`font-display text-5xl lg:text-6xl font-black tracking-tighter ${stat.color}`}>
+                <div className="rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/[0.06] p-5 sm:p-8 text-center transition-all duration-500 hover:bg-white/[0.08] hover:border-white/[0.12] hover:shadow-2xl hover:shadow-white/[0.02] hover:-translate-y-1">
+                  <div className={`font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter ${stat.color}`}>
                     <AnimatedCounter target={stat.value} suffix={stat.suffix} />
                   </div>
                   <div className="mt-3 text-[10px] text-white/40 uppercase tracking-[0.25em]">
@@ -115,7 +115,7 @@ export default function WhyUsSection() {
       </div>
 
       {/* Why Choose Us — with glassmorphic stacked cards */}
-      <div className="py-32 lg:py-44 bg-background relative">
+      <div className="py-20 sm:py-32 lg:py-44 bg-background relative">
         {/* Subtle gradient mesh */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-[20%] right-[5%] w-[30vw] h-[30vw] bg-gradient-radial from-teal/[0.03] to-transparent blur-[80px]" />
@@ -125,7 +125,7 @@ export default function WhyUsSection() {
         <div className="relative z-10 mx-auto max-w-[90rem] px-6 lg:px-12">
           <div className="grid lg:grid-cols-12 gap-16 lg:gap-8">
             {/* Left — heading */}
-            <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start static">
               <motion.span
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
@@ -175,7 +175,7 @@ export default function WhyUsSection() {
                   className="group"
                 >
                   <TiltCard tiltAmount={4} className="rounded-[1.5rem]">
-                  <div className="relative rounded-[1.5rem] bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_4px_40px_-12px_rgba(0,0,0,0.06)] p-8 lg:p-10 overflow-hidden transition-all duration-500 hover:shadow-[0_8px_60px_-12px_rgba(0,0,0,0.1)] hover:bg-white/80">
+                  <div className="relative rounded-[1.5rem] bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_4px_40px_-12px_rgba(0,0,0,0.06)] p-6 sm:p-8 lg:p-10 overflow-hidden transition-all duration-500 hover:shadow-[0_8px_60px_-12px_rgba(0,0,0,0.1)] hover:bg-white/80">
                     {/* Gradient corner accent */}
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary/[0.04] to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 

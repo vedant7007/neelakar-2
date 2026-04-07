@@ -22,7 +22,7 @@ export default function WorkshopsPage() {
           <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, #1a1a1a 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
         </div>
 
-        <div className="relative z-10 w-full mx-auto max-w-[90rem] px-6 lg:px-12 pb-16 lg:pb-24 pt-32">
+        <div className="relative z-10 w-full mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12 pb-16 lg:pb-24 pt-28 sm:pt-32">
           <motion.div initial={{ opacity: 0, filter: "blur(4px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} className="flex items-center gap-3 mb-8">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary text-xs">
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
@@ -31,7 +31,7 @@ export default function WorkshopsPage() {
           </motion.div>
 
           <div className="overflow-hidden">
-            <motion.h1 initial={{ y: 100 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }} className="font-display text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-dark leading-[0.9]">
+            <motion.h1 initial={{ y: 100 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }} className="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-dark leading-[0.9]">
               Workshops<span className="text-primary">.</span>
             </motion.h1>
           </div>
@@ -61,8 +61,8 @@ export default function WorkshopsPage() {
       </section>
 
       {/* Workshop list — full-width stacked cards with gradient left accent, NOT a grid */}
-      <section className="py-28 lg:py-36 bg-background">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+      <section className="py-20 sm:py-28 lg:py-36 bg-background">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-primary uppercase">Programs</motion.span>
           <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-16">
             Upcoming <span className="italic gradient-text">workshops.</span>
@@ -84,7 +84,7 @@ export default function WorkshopsPage() {
                   <div className={`w-2 shrink-0 bg-gradient-to-b ${w.color} transition-all duration-300 group-hover:w-3`} />
 
                   {/* Content */}
-                  <div className="flex-1 p-6 lg:p-8">
+                  <div className="flex-1 p-4 sm:p-6 lg:p-8">
                     <div className="grid lg:grid-cols-12 gap-4 lg:gap-8 items-center">
                       {/* Title */}
                       <div className="lg:col-span-4">
@@ -118,8 +118,8 @@ export default function WorkshopsPage() {
       </section>
 
       {/* What You'll Learn - horizontal scroll-like section */}
-      <section className="py-24 bg-cream noise-bg">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+      <section className="py-16 sm:py-24 bg-cream noise-bg">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <div className="grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4">
               <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-primary uppercase">
@@ -155,7 +155,7 @@ export default function WorkshopsPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-28 lg:py-36 bg-dark text-white text-center noise-bg relative overflow-hidden">
+      <section className="py-20 sm:py-28 lg:py-36 bg-dark text-white text-center noise-bg relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
         <div className="relative z-10 mx-auto max-w-3xl px-6">
           <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} className="font-display text-4xl lg:text-6xl font-bold tracking-tight leading-[1.05]">

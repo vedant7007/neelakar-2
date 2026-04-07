@@ -66,7 +66,7 @@ export default function HeroSection() {
       {/* Content */}
       <motion.div
         style={{ y, opacity, scale: textScale }}
-        className="relative z-10 mx-auto w-full max-w-[90rem] px-6 lg:px-12"
+        className="relative z-10 mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-12"
       >
         <div className="flex flex-col items-center text-center">
           {/* Badge with background */}
@@ -92,7 +92,7 @@ export default function HeroSection() {
                 initial={{ y: 120, filter: "blur(8px)" }}
                 animate={{ y: 0, filter: "blur(0px)" }}
                 transition={{ delay: 3.0, duration: 0.9, ease: "easeOut" }}
-                className="font-display text-[clamp(3.5rem,10vw,10rem)] font-black tracking-[-0.04em] text-dark leading-[0.85]"
+                className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[10rem] font-black tracking-[-0.04em] text-dark leading-[0.85]"
               >
                 We Craft
               </motion.h1>
@@ -102,7 +102,7 @@ export default function HeroSection() {
                 initial={{ y: 120, filter: "blur(8px)" }}
                 animate={{ y: 0, filter: "blur(0px)" }}
                 transition={{ delay: 3.15, duration: 0.9, ease: "easeOut" }}
-                className="font-display text-[clamp(3.5rem,10vw,10rem)] font-black tracking-[-0.04em] leading-[0.85]"
+                className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[10rem] font-black tracking-[-0.04em] leading-[0.85]"
               >
                 <span className="gradient-text italic">Digital</span>
               </motion.h1>
@@ -112,7 +112,7 @@ export default function HeroSection() {
                 initial={{ y: 120, filter: "blur(8px)" }}
                 animate={{ y: 0, filter: "blur(0px)" }}
                 transition={{ delay: 3.3, duration: 0.9, ease: "easeOut" }}
-                className="font-display text-[clamp(3.5rem,10vw,10rem)] font-black tracking-[-0.04em] text-dark leading-[0.85]"
+                className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[10rem] font-black tracking-[-0.04em] text-dark leading-[0.85]"
               >
                 Magic<span className="text-primary">.</span>
               </motion.h1>
@@ -174,7 +174,7 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 4.2, duration: 0.8 }}
-            className="mt-16 flex items-center gap-8 bg-white/50 backdrop-blur-sm rounded-full px-8 py-3 border border-foreground/[0.04]"
+            className="mt-16 hidden sm:flex items-center gap-4 sm:gap-8 bg-white/50 backdrop-blur-sm rounded-full px-4 sm:px-8 py-3 border border-foreground/[0.04]"
           >
             <span className="text-[10px] text-muted/60 tracking-[0.2em] uppercase">Trusted by</span>
             <div className="flex items-center gap-6">

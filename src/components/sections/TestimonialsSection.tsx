@@ -40,7 +40,7 @@ export default function TestimonialsSection() {
   const t = testimonials[active];
 
   return (
-    <section className="py-32 lg:py-44 bg-dark text-white relative overflow-hidden">
+    <section className="py-20 sm:py-32 lg:py-44 bg-dark text-white relative overflow-hidden">
       {/* Ambient gradients */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] rounded-full bg-teal/[0.04] blur-[100px]" />
@@ -48,7 +48,7 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Giant quote mark */}
-      <div className="absolute top-16 left-6 lg:left-12 font-display text-[12rem] lg:text-[20rem] font-black text-white/[0.02] leading-none pointer-events-none select-none">
+      <div className="absolute top-16 left-6 lg:left-12 font-display text-[8rem] sm:text-[12rem] lg:text-[20rem] font-black text-white/[0.02] leading-none pointer-events-none select-none">
         &ldquo;
       </div>
 
@@ -114,13 +114,13 @@ export default function TestimonialsSection() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
               >
                 {/* Glassmorphic quote card */}
-                <div className="rounded-[2rem] bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] p-8 lg:p-12">
+                <div className="rounded-[2rem] bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] p-5 sm:p-8 lg:p-12">
                   {/* Quote icon */}
                   <svg className="h-8 w-8 text-primary/30 mb-6" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4v10H0z" />
                   </svg>
 
-                  <blockquote className="font-display text-xl lg:text-3xl xl:text-4xl font-bold tracking-tight leading-[1.25] italic text-white/90">
+                  <blockquote className="font-display text-lg sm:text-xl lg:text-3xl xl:text-4xl font-bold tracking-tight leading-[1.25] italic text-white/90">
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>
 

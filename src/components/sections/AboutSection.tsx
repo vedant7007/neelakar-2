@@ -13,14 +13,14 @@ export default function AboutSection() {
   const textY = useTransform(scrollYProgress, [0, 1], [40, -40]);
 
   return (
-    <section ref={ref} className="py-28 lg:py-36 bg-cream relative overflow-hidden">
+    <section ref={ref} className="py-20 sm:py-28 lg:py-36 bg-cream relative overflow-hidden">
       {/* Subtle background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-[10%] right-[0%] w-[400px] h-[400px] rounded-full bg-teal/[0.03] blur-[100px]" />
         <div className="absolute bottom-[10%] left-[5%] w-[300px] h-[300px] rounded-full bg-primary/[0.03] blur-[80px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[90rem] px-6 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
         <div className="grid gap-16 lg:grid-cols-12 items-center">
           {/* Left — Visual card with parallax */}
           <motion.div
@@ -82,7 +82,7 @@ export default function AboutSection() {
           {/* Right — Content with parallax */}
           <motion.div
             style={{ y: textY }}
-            className="lg:col-span-6 lg:col-start-7 bg-cream/80 backdrop-blur-sm rounded-3xl p-8 lg:p-12 border border-foreground/[0.03]"
+            className="lg:col-span-6 lg:col-start-7 bg-cream/80 backdrop-blur-sm rounded-3xl p-5 sm:p-8 lg:p-12 border border-foreground/[0.03]"
           >
             <motion.span
               initial={{ opacity: 0, filter: "blur(4px)" }}
@@ -125,7 +125,7 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="mt-10 grid grid-cols-2 gap-6"
+              className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6"
             >
               {[
                 { label: "Craft-First", desc: "Every pixel intentional" },

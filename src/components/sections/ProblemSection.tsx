@@ -13,7 +13,7 @@ function TextReveal() {
   });
 
   return (
-    <p ref={ref} className="font-display text-3xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.15] text-dark/10">
+    <p ref={ref} className="font-display text-xl sm:text-3xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.15] text-dark/10">
       {words.map((word, i) => {
         const start = i / words.length;
         const end = (i + 1) / words.length;
@@ -43,7 +43,7 @@ export default function ProblemSection() {
   const lineWidth = useTransform(scrollYProgress, [0.1, 0.5], ["0%", "100%"]);
 
   return (
-    <section ref={sectionRef} className="py-32 lg:py-44 bg-background relative overflow-hidden">
+    <section ref={sectionRef} className="py-20 sm:py-32 lg:py-44 bg-background relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent" />
 
       {/* Subtle background shapes */}
@@ -52,7 +52,7 @@ export default function ProblemSection() {
         <div className="absolute bottom-[20%] left-[10%] w-[250px] h-[250px] rounded-full bg-teal/[0.03] blur-[60px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[90rem] px-6 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
         {/* Label */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -70,7 +70,7 @@ export default function ProblemSection() {
         </div>
 
         {/* Three problems with staggered scroll-in */}
-        <div className="mt-24 lg:mt-32 grid lg:grid-cols-3 gap-12 lg:gap-16">
+        <div className="mt-16 sm:mt-24 lg:mt-32 grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-12 lg:gap-16">
           {[
             { num: "01", title: "Inconsistent\nBranding", desc: "Your brand looks different across every platform — confusing your audience and diluting trust." },
             { num: "02", title: "Weak Digital\nPresence", desc: "Your competitors dominate the feed while your brand stays invisible in the noise." },
@@ -84,7 +84,7 @@ export default function ProblemSection() {
               transition={{ duration: 0.7, delay: i * 0.15 }}
               className="group"
             >
-              <div className="rounded-2xl bg-white/70 backdrop-blur-sm border border-foreground/[0.04] p-8 transition-all duration-500 hover:bg-white hover:shadow-lg hover:shadow-black/[0.03] hover:border-foreground/[0.08]">
+              <div className="rounded-2xl bg-white/70 backdrop-blur-sm border border-foreground/[0.04] p-6 sm:p-8 transition-all duration-500 hover:bg-white hover:shadow-lg hover:shadow-black/[0.03] hover:border-foreground/[0.08]">
                 <span className="font-display text-5xl lg:text-6xl font-black text-foreground/[0.06] group-hover:text-primary/[0.12] transition-colors duration-700">
                   {item.num}
                 </span>

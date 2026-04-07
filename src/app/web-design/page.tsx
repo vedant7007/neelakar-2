@@ -25,7 +25,7 @@ export default function WebDesignPage() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-primary/[0.04] blur-[150px]" />
         </div>
 
-        <div className="relative z-10 w-full mx-auto max-w-[90rem] px-6 lg:px-12 py-32">
+        <div className="relative z-10 w-full mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12 py-28 sm:py-32">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <motion.div initial={{ opacity: 0, filter: "blur(4px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} className="flex items-center gap-3 mb-8">
@@ -34,7 +34,7 @@ export default function WebDesignPage() {
               </motion.div>
 
               <div className="overflow-hidden">
-                <motion.h1 initial={{ y: 100 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }} className="font-display text-5xl lg:text-7xl font-black tracking-tight text-white leading-[0.9]">
+                <motion.h1 initial={{ y: 100 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }} className="font-display text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight text-white leading-[0.9]">
                   Web Design
                   <br />
                   <span className="italic text-primary-light">&amp; Solutions</span>
@@ -103,8 +103,8 @@ export default function WebDesignPage() {
       </section>
 
       {/* Features - Alternating zigzag layout */}
-      <section className="py-28 lg:py-36 bg-background">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+      <section className="py-20 sm:py-28 lg:py-36 bg-background">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-primary uppercase">What We Build</motion.span>
           <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-16">
             Code meets <span className="italic gradient-text">creativity.</span>
@@ -155,8 +155,8 @@ export default function WebDesignPage() {
       </section>
 
       {/* Tech Stack */}
-      <section className="py-20 bg-cream">
-        <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+      <section className="py-16 sm:py-20 bg-cream">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-xs font-medium text-muted tracking-wider uppercase mr-4">Tech Stack:</span>
             {techStack.map((t) => (
@@ -167,7 +167,7 @@ export default function WebDesignPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-28 lg:py-36 bg-dark text-white text-center noise-bg">
+      <section className="py-20 sm:py-28 lg:py-36 bg-dark text-white text-center noise-bg">
         <div className="mx-auto max-w-3xl px-6">
           <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} className="font-display text-4xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
             Let&apos;s build your <span className="italic text-primary-light">digital home.</span>
