@@ -1,26 +1,22 @@
 import type { Metadata } from "next";
-import { DM_Sans, Playfair_Display } from "next/font/google";
+import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
-// import CustomCursor from "@/components/CustomCursor";
 import LoadingScreen from "@/components/LoadingScreen";
 import PageTransition from "@/components/PageTransition";
-import ScrollProgress from "@/components/ScrollProgress";
 import ScrollToTop from "@/components/ScrollToTop";
+import ThemeProvider from "@/components/ThemeProvider";
+import ClickSpark from "@/components/ClickSpark";
 
-const dmSans = DM_Sans({
+const inter = Inter({
   variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const playfair = Playfair_Display({
+const bricolage = Bricolage_Grotesque({
   variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -37,19 +33,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${playfair.variable} h-full`}
+      className={`${inter.variable} ${bricolage.variable} h-full`}
     >
       <body className="min-h-full flex flex-col font-sans antialiased">
-        <LoadingScreen />
-        {/* <CustomCursor /> */}
-        <SmoothScroll />
-        <ScrollProgress />
-        <ScrollToTop />
-        <Navbar />
-        <main className="flex-1">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <Footer />
+        <ThemeProvider>
+          <ClickSpark sparkColor="#cb5d2c" sparkSize={14} sparkRadius={40} sparkCount={10} duration={700}>
+            <LoadingScreen />
+            <ScrollToTop />
+            <main className="flex-1">
+              <PageTransition>{children}</PageTransition>
+            </main>
+          </ClickSpark>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -40,7 +40,7 @@ export default function CtaSection() {
           viewport={{ once: true }}
           className="mb-8"
         >
-          <span className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.4em] text-primary uppercase bg-white/60 backdrop-blur-sm rounded-full px-4 py-2 border border-foreground/[0.04]">
+          <span className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.4em] text-primary uppercase bg-[var(--color-card)] backdrop-blur-sm rounded-full px-4 py-2 border border-foreground/[0.04]">
             <span className="h-1 w-1 rounded-full bg-primary animate-pulse" />
             Ready?
           </span>
@@ -52,7 +52,7 @@ export default function CtaSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-[5.5rem] font-black tracking-tight text-dark leading-[1]">
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-[5.5rem] font-black tracking-tight text-foreground leading-[1]">
             Let&apos;s build something
           </h2>
           {/* Rotating word */}
@@ -95,7 +95,7 @@ export default function CtaSection() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor-hover
-              className="group relative inline-flex items-center gap-3 rounded-full bg-dark text-white px-10 py-5 text-sm font-semibold tracking-wide overflow-hidden transition-all duration-500 hover:shadow-[0_0_50px_-10px_rgba(203,93,44,0.4)]"
+              className="group relative inline-flex items-center gap-3 rounded-full bg-dark text-white px-10 py-5 text-sm font-semibold tracking-wide overflow-hidden transition-all duration-500 hover:shadow-[0_0_50px_-10px_rgba(203,93,44,0.4)] btn-shine"
             >
               <span className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
               <span className="relative">Start a Conversation</span>
@@ -109,7 +109,7 @@ export default function CtaSection() {
           <a
             href="mailto:hello@neelakar.com"
             data-cursor-hover
-            className="text-sm font-medium text-muted hover:text-foreground transition-colors bg-white/50 backdrop-blur-sm rounded-full px-6 py-3 border border-foreground/[0.04] hover:border-foreground/[0.1]"
+            className="text-sm font-medium text-muted hover:text-foreground transition-colors bg-[var(--color-card)] backdrop-blur-sm rounded-full px-6 py-3 border border-foreground/[0.04] hover:border-foreground/[0.1]"
           >
             hello@neelakar.com
           </a>

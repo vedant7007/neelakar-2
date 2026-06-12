@@ -300,7 +300,7 @@ export default function PhotographyPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-16"
+            className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.1] mt-4 mb-16"
           >
             Services
           </motion.h2>
@@ -319,11 +319,11 @@ export default function PhotographyPage() {
               >
                 <div className="py-6 lg:py-8 flex items-start lg:items-center justify-between gap-6 transition-all duration-300">
                   <div className="flex items-start lg:items-center gap-6 lg:gap-10 flex-1">
-                    <span className="text-xs font-medium text-dark/30 mt-1 lg:mt-0 tabular-nums">
+                    <span className="text-xs font-medium text-foreground/30 mt-1 lg:mt-0 tabular-nums">
                       0{i + 1}
                     </span>
                     <div className="flex-1">
-                      <h3 className="text-xl lg:text-2xl font-bold text-dark group-hover:text-teal transition-colors duration-300">
+                      <h3 className="text-xl lg:text-2xl font-bold text-foreground group-hover:text-teal transition-colors duration-300">
                         {service.title}
                       </h3>
                       <motion.div
@@ -335,7 +335,7 @@ export default function PhotographyPage() {
                         transition={{ duration: 0.3, ease: "easeOut" }}
                         className="overflow-hidden"
                       >
-                        <p className="text-dark/50 text-sm leading-relaxed mt-3 max-w-xl">
+                        <p className="text-foreground/50 text-sm leading-relaxed mt-3 max-w-xl">
                           {service.desc}
                         </p>
                       </motion.div>
@@ -344,7 +344,7 @@ export default function PhotographyPage() {
                   <div className="shrink-0 mt-1 lg:mt-0">
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-dark/10 group-hover:border-teal/30 group-hover:bg-teal/5 transition-all duration-300">
                       <svg
-                        className="h-4 w-4 text-dark/30 group-hover:text-teal transition-all duration-300 group-hover:rotate-45"
+                        className="h-4 w-4 text-foreground/30 group-hover:text-teal transition-all duration-300 group-hover:rotate-45"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"

@@ -3,18 +3,16 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
+const allServices = ["Branding", "Photography", "Videography", "Web Design", "Marketing", "Workshops", "Strategy", "Creative Direction"];
+
 interface ScrollingBannerProps {
-  text: string;
   className?: string;
   direction?: "left" | "right";
-  outline?: boolean;
 }
 
 export default function ScrollingBanner({
-  text,
   className = "",
   direction = "left",
-  outline = false,
 }: ScrollingBannerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -22,31 +20,28 @@ export default function ScrollingBanner({
     offset: ["start end", "end start"],
   });
 
-  // Move based on scroll direction
+  // Move faster based on scroll — creates acceleration feel
   const x = useTransform(
     scrollYProgress,
     [0, 1],
-    direction === "left" ? ["0%", "-25%"] : ["-25%", "0%"]
+    direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"]
   );
 
   return (
-    <div
-      ref={ref}
-      className={`overflow-hidden py-8 lg:py-12 ${className}`}
-    >
+    <div ref={ref} className={`overflow-hidden py-5 lg:py-7 ${className}`}>
       <motion.div style={{ x }} className="whitespace-nowrap flex">
-        {[...Array(4)].map((_, i) => (
-          <span
-            key={i}
-            className={`font-display text-4xl sm:text-6xl lg:text-8xl xl:text-[8rem] font-black tracking-tighter mr-4 sm:mr-8 lg:mr-16 shrink-0 ${
-              outline
-                ? "text-transparent [-webkit-text-stroke:1.5px_rgba(26,26,26,0.1)]"
-                : "text-foreground/[0.04]"
-            }`}
-          >
-            {text}
-            <span className="text-primary/20 mx-4 lg:mx-8">*</span>
-          </span>
+        {[...Array(3)].map((_, setIdx) => (
+          <div key={setIdx} className="flex items-center shrink-0">
+            {allServices.map((item) => (
+              <span
+                key={`${setIdx}-${item}`}
+                className="flex items-center gap-3 text-sm sm:text-base lg:text-lg font-medium text-foreground/[0.07] tracking-wider uppercase mx-4 sm:mx-6 lg:mx-8"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-primary/20" />
+                {item}
+              </span>
+            ))}
+          </div>
         ))}
       </motion.div>
     </div>

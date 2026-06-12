@@ -135,7 +135,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor-hover
-                className="group relative inline-flex items-center gap-2 rounded-full border border-white/[0.08] px-6 py-3 text-xs font-semibold text-white/50 tracking-wider uppercase overflow-hidden transition-all hover:border-primary/40 hover:text-white"
+                className="group relative inline-flex items-center gap-2 rounded-full border border-white/[0.08] px-6 py-3 text-xs font-semibold text-white/50 tracking-wider uppercase overflow-hidden transition-all hover:border-primary/40 hover:text-white btn-shine"
               >
                 <span className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
                 <span className="relative">Start a project</span>

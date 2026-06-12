@@ -50,7 +50,7 @@ export default function BrandingDesignPage() {
                   initial={{ y: 100 }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.7, ease: "easeOut" }}
-                  className="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-dark leading-[0.9]"
+                  className="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-foreground leading-[0.9]"
                 >
                   Branding
                   <br />
@@ -114,7 +114,7 @@ export default function BrandingDesignPage() {
                 whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1, ease: "easeOut" }}
-                className="font-display text-4xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-dark leading-[1.05] mt-4"
+                className="font-display text-4xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-foreground leading-[1.05] mt-4"
               >
                 What We{" "}
                 <span className="italic gradient-text">Craft.</span>
@@ -144,7 +144,7 @@ export default function BrandingDesignPage() {
                   <span className="text-sm font-bold text-primary/40 tracking-wider">
                     {item.num}
                   </span>
-                  <h3 className="text-xl lg:text-2xl font-bold text-dark mt-3">
+                  <h3 className="text-xl lg:text-2xl font-bold text-foreground mt-3">
                     {item.title}
                   </h3>
                   <p className="text-muted leading-relaxed mt-3 max-w-lg">

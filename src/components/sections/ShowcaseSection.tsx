@@ -38,12 +38,13 @@ function ScrollCard({ item, index }: { item: typeof showcaseItems[0]; index: num
     offset: ["start end", "end start"],
   });
 
-  // Image grows from small rounded to larger as it enters
-  const scale = useTransform(scrollYProgress, [0, 0.25, 0.5], [0.7, 0.95, 1]);
-  const borderRadius = useTransform(scrollYProgress, [0, 0.3], ["32px", "16px"]);
-  const imgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.25, 1.05, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [0, 1, 1, 0.6]);
-  const y = useTransform(scrollYProgress, [0, 0.3], [80, 0]);
+  // Smoother, more dramatic reveal — starts from small curved pill, opens up
+  const scale = useTransform(scrollYProgress, [0, 0.35, 0.6], [0.75, 0.97, 1]);
+  const borderRadius = useTransform(scrollYProgress, [0, 0.4, 0.6], ["80px", "40px", "24px"]);
+  const imgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.35, 1.08, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0.5]);
+  const y = useTransform(scrollYProgress, [0, 0.4], [120, 0]);
+  const rotate = useTransform(scrollYProgress, [0, 0.5], [index % 2 === 0 ? -2 : 2, 0]);
 
   // Alternate left/right positioning
   const isEven = index % 2 === 0;
@@ -51,14 +52,14 @@ function ScrollCard({ item, index }: { item: typeof showcaseItems[0]; index: num
   return (
     <motion.div
       ref={ref}
-      style={{ opacity, y }}
+      style={{ opacity, y, rotate }}
       className={`flex justify-start ${isEven ? "lg:justify-start" : "lg:justify-end"}`}
     >
-      <div className={`w-full ${isEven ? "lg:w-[75%]" : "lg:w-[70%]"}`}>
+      <div className={`w-full ${isEven ? "lg:w-[80%]" : "lg:w-[75%]"}`}>
         {/* Image */}
         <motion.div
           style={{ scale, borderRadius }}
-          className="relative aspect-[16/10] overflow-hidden shadow-xl shadow-dark/5 group will-change-transform"
+          className="relative aspect-[16/10] overflow-hidden shadow-2xl shadow-dark/10 group will-change-transform glow-hover"
           data-cursor-hover
         >
           <motion.div style={{ scale: imgScale }} className="absolute inset-0">
@@ -84,7 +85,7 @@ function ScrollCard({ item, index }: { item: typeof showcaseItems[0]; index: num
         <div className="mt-5 flex items-center justify-between px-1">
           <div>
             <span className="text-[10px] tracking-[0.3em] text-muted uppercase">{item.category}</span>
-            <h3 className="text-lg font-bold text-dark mt-0.5 font-display">{item.label}</h3>
+            <h3 className="text-lg font-bold text-foreground mt-0.5 font-display">{item.label}</h3>
             <p className="text-sm text-muted mt-1">{item.desc}</p>
           </div>
           <div className="h-10 w-10 rounded-full border border-foreground/10 flex items-center justify-center hover:bg-dark hover:border-dark hover:text-white text-muted transition-all duration-300 shrink-0" data-cursor-hover>
@@ -117,7 +118,7 @@ export default function ShowcaseSection() {
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: true }}
             transition={{ delay: 0.1, duration: 0.7 }}
-            className="font-display text-4xl lg:text-6xl font-bold tracking-tight text-dark leading-[1.05] mt-4"
+            className="font-display text-4xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.05] mt-4"
           >
             Our latest <span className="italic gradient-text">creations.</span>
           </motion.h2>

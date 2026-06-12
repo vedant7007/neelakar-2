@@ -65,7 +65,7 @@ export default function AboutSection() {
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute -bottom-4 -right-4 lg:-right-8 rounded-2xl bg-white shadow-2xl shadow-black/10 p-5 border border-foreground/5"
+                className="absolute -bottom-4 -right-4 lg:-right-8 rounded-2xl bg-[var(--color-card)] shadow-2xl shadow-black/10 p-5 border border-[var(--color-card-border)] glow-hover"
               >
                 <div className="text-[10px] text-muted uppercase tracking-wider mb-1">Trust Score</div>
                 <div className="flex items-center gap-0.5">
@@ -97,7 +97,7 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true }}
               transition={{ delay: 0.1, duration: 0.6 }}
-              className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-6"
+              className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.1] mt-4 mb-6"
             >
               The creative force
               <br />
@@ -119,13 +119,13 @@ export default function AboutSection() {
               </p>
             </motion.div>
 
-            {/* Values grid */}
+            {/* Values grid — pill-shaped */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6"
+              className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
               {[
                 { label: "Craft-First", desc: "Every pixel intentional" },
@@ -133,8 +133,8 @@ export default function AboutSection() {
                 { label: "End-to-End", desc: "Concept to campaign" },
                 { label: "Client-Obsessed", desc: "Your vision, amplified" },
               ].map((v) => (
-                <div key={v.label} className="group border-l-2 border-foreground/[0.06] hover:border-primary pl-4 transition-colors duration-500">
-                  <div className="text-sm font-bold text-dark group-hover:text-primary transition-colors duration-500">{v.label}</div>
+                <div key={v.label} className="group rounded-full bg-[var(--color-card)] backdrop-blur-sm border border-foreground/[0.06] px-5 py-4 transition-all duration-500 hover:border-primary/30 hover:shadow-[0_8px_30px_-10px_rgba(203,93,44,0.15)] hover:-translate-y-0.5">
+                  <div className="text-sm font-bold text-foreground group-hover:text-primary transition-colors duration-500">{v.label}</div>
                   <div className="text-xs text-muted mt-0.5">{v.desc}</div>
                 </div>
               ))}
