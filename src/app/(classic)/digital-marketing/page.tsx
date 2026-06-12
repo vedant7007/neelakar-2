@@ -34,7 +34,7 @@ export default function DigitalMarketingPage() {
           <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} className="text-[11px] font-medium tracking-[0.4em] text-sage uppercase">Growth Strategy</motion.span>
 
           <div className="overflow-hidden mt-4">
-            <motion.h1 initial={{ y: 100 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }} className="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-dark leading-[0.9]">
+            <motion.h1 initial={{ y: 100 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }} className="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-foreground leading-[0.9]">
               Digital
               <br />
               <span className="italic text-sage">Marketing</span>
@@ -62,7 +62,7 @@ export default function DigitalMarketingPage() {
       <section className="py-20 sm:py-28 lg:py-36 bg-cream noise-bg">
         <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-sage uppercase">Channels</motion.span>
-          <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-16">
+          <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.1] mt-4 mb-16">
             Strategies that <span className="italic text-sage">perform.</span>
           </motion.h2>
 
@@ -77,7 +77,7 @@ export default function DigitalMarketingPage() {
                 className="group grid lg:grid-cols-12 gap-4 sm:gap-6 items-center rounded-2xl bg-background border border-warm-grey p-5 sm:p-8 lg:p-10 transition-all duration-300 hover:shadow-xl hover:border-sage/30 hover:-translate-y-1"
               >
                 <div className="lg:col-span-3">
-                  <h3 className="text-xl font-bold text-dark group-hover:text-sage transition-colors">{ch.name}</h3>
+                  <h3 className="text-xl font-bold text-foreground group-hover:text-sage transition-colors">{ch.name}</h3>
                 </div>
                 <div className="lg:col-span-2">
                   <div className="font-display text-3xl lg:text-4xl font-black text-sage">{ch.stat}</div>

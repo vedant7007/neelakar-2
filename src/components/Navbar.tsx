@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -34,7 +35,7 @@ export default function Navbar() {
       <motion.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.6, delay: 2.9, ease: "easeOut" }}
+        transition={{ duration: 0.6, delay: 1.9, ease: "easeOut" }}
         className="fixed top-0 left-0 right-0 z-50 px-4 lg:px-6 pt-4"
       >
         <div className="mx-auto max-w-7xl flex items-center justify-between">
@@ -87,14 +88,15 @@ export default function Navbar() {
             </nav>
           </div>
 
-          {/* CTA */}
-          <div className="hidden lg:block">
+          {/* CTA + Theme Toggle */}
+          <div className="hidden lg:flex items-center gap-3">
+            <ThemeToggle />
             <a
               href="https://wa.me/+917330792205"
               target="_blank"
               rel="noopener noreferrer"
               data-cursor-hover
-              className="group relative inline-flex items-center gap-2 rounded-full bg-dark text-white px-5 py-2.5 text-[12px] font-medium tracking-wide overflow-hidden transition-all duration-500 hover:shadow-[0_0_30px_-5px_rgba(203,93,44,0.3)]"
+              className="group relative inline-flex items-center gap-2 rounded-full bg-dark text-white px-5 py-2.5 text-[12px] font-medium tracking-wide overflow-hidden transition-all duration-500 hover:shadow-[0_0_30px_-5px_rgba(203,93,44,0.3)] btn-shine"
             >
               <span className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
               <span className="relative">Let&apos;s Talk</span>
@@ -104,7 +106,10 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile toggle */}
+          {/* Mobile: theme toggle + hamburger */}
+          <div className="lg:hidden flex items-center gap-2 relative z-10">
+            <ThemeToggle />
+          </div>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="lg:hidden relative z-10 flex h-10 w-10 items-center justify-center"

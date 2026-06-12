@@ -114,7 +114,7 @@ export default function TestimonialsSection() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
               >
                 {/* Glassmorphic quote card */}
-                <div className="rounded-[2rem] bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] p-5 sm:p-8 lg:p-12">
+                <div className="rounded-[2rem] bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] p-5 sm:p-8 lg:p-12 shimmer-hover">
                   {/* Quote icon */}
                   <svg className="h-8 w-8 text-primary/30 mb-6" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4v10H0z" />

@@ -106,7 +106,7 @@ export default function WebDesignPage() {
       <section className="py-20 sm:py-28 lg:py-36 bg-background">
         <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-12">
           <motion.span initial={{ opacity: 0, filter: "blur(4px)" }} whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true }} className="text-[11px] font-medium tracking-[0.4em] text-primary uppercase">What We Build</motion.span>
-          <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-dark leading-[1.1] mt-4 mb-16">
+          <motion.h2 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-display text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.1] mt-4 mb-16">
             Code meets <span className="italic gradient-text">creativity.</span>
           </motion.h2>
 
@@ -128,7 +128,7 @@ export default function WebDesignPage() {
                     <>
                       <div className="lg:col-span-5">
                         <span className="font-mono text-sm text-primary/40">{num}</span>
-                        <h3 className="text-2xl lg:text-3xl font-bold text-dark mt-2">{f.title}</h3>
+                        <h3 className="text-2xl lg:text-3xl font-bold text-foreground mt-2">{f.title}</h3>
                       </div>
                       <div className="lg:col-span-2 hidden lg:block" />
                       <div className="lg:col-span-5">
@@ -143,7 +143,7 @@ export default function WebDesignPage() {
                       <div className="lg:col-span-2 hidden lg:block order-none" />
                       <div className="lg:col-span-5 order-1 lg:order-3">
                         <span className="font-mono text-sm text-primary/40">{num}</span>
-                        <h3 className="text-2xl lg:text-3xl font-bold text-dark mt-2">{f.title}</h3>
+                        <h3 className="text-2xl lg:text-3xl font-bold text-foreground mt-2">{f.title}</h3>
                       </div>
                     </>
                   )}

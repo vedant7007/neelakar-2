@@ -41,7 +41,7 @@ export default function ServicePageLayout({
               initial={{ y: 80 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
-              className="font-display text-4xl font-bold tracking-tight text-dark sm:text-5xl lg:text-7xl leading-[1] max-w-4xl"
+              className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-7xl leading-[1] max-w-4xl"
             >
               {title}<span className="text-primary">.</span>
             </motion.h1>
@@ -90,7 +90,7 @@ export default function ServicePageLayout({
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="font-display text-3xl font-bold tracking-tight text-dark sm:text-4xl leading-[1.1]"
+              className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl leading-[1.1]"
             >
               What we <span className="italic text-primary">offer</span>
             </motion.h2>
@@ -114,7 +114,7 @@ export default function ServicePageLayout({
                     {String(i + 1).padStart(2, "0")}
                   </span>
 
-                  <h3 className="relative text-lg font-bold text-dark mb-3 tracking-tight group-hover:text-primary transition-colors">
+                  <h3 className="relative text-lg font-bold text-foreground mb-3 tracking-tight group-hover:text-primary transition-colors">
                     {feature.title}
                   </h3>
                   <p className="relative text-sm text-muted leading-relaxed">
@@ -136,7 +136,7 @@ export default function ServicePageLayout({
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="font-display text-3xl font-bold tracking-tight text-dark sm:text-4xl lg:text-5xl leading-[1.1] mb-4"
+            className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl leading-[1.1] mb-4"
           >
             Ready to <span className="italic gradient-text">get started</span>?
           </motion.h2>

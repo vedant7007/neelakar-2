@@ -1,6 +1,6 @@
 import HeroSection from "@/components/sections/HeroSection";
 import ProblemSection from "@/components/sections/ProblemSection";
-import ScrollingBanner from "@/components/ScrollingBanner";
+import SectionDivider from "@/components/SectionDivider";
 import ServicesSection from "@/components/sections/ServicesSection";
 import ShowcaseSection from "@/components/sections/ShowcaseSection";
 import WhyUsSection from "@/components/sections/WhyUsSection";
@@ -12,12 +12,12 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <ScrollingBanner text="BRANDING" direction="left" className="bg-background border-y border-foreground/[0.03]" />
+      <SectionDivider variant="dots" className="bg-background" />
       <ProblemSection />
-      <ScrollingBanner text="PHOTOGRAPHY" direction="right" outline className="bg-cream" />
+      <SectionDivider variant="stars" className="bg-cream" />
       <ServicesSection />
       <ShowcaseSection />
-      <ScrollingBanner text="DIGITAL MARKETING" direction="left" className="bg-background border-y border-foreground/[0.03]" />
+      <SectionDivider variant="curve" className="bg-background" />
       <WhyUsSection />
       <TestimonialsSection />
       <AboutSection />

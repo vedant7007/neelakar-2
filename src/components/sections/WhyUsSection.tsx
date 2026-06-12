@@ -2,7 +2,6 @@
 
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
-import TiltCard from "@/components/TiltCard";
 
 function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: string }) {
   const [count, setCount] = useState(0);
@@ -99,8 +98,8 @@ export default function WhyUsSection() {
                 transition={{ delay: i * 0.1, duration: 0.6 }}
                 className="relative group"
               >
-                {/* Glassmorphism card */}
-                <div className="rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/[0.06] p-5 sm:p-8 text-center transition-all duration-500 hover:bg-white/[0.08] hover:border-white/[0.12] hover:shadow-2xl hover:shadow-white/[0.02] hover:-translate-y-1">
+                {/* Pill-shaped stat card */}
+                <div className="rounded-[100px] aspect-[0.85] bg-white/[0.04] backdrop-blur-md border border-white/[0.06] p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-all duration-500 hover:bg-white/[0.08] hover:border-white/[0.12] hover:shadow-2xl hover:shadow-white/[0.02] hover:-translate-y-1">
                   <div className={`font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter ${stat.color}`}>
                     <AnimatedCounter target={stat.value} suffix={stat.suffix} />
                   </div>
@@ -139,7 +138,7 @@ export default function WhyUsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="font-display text-4xl lg:text-6xl font-bold tracking-tight text-dark leading-[1.05] mt-4"
+                className="font-display text-4xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.05] mt-4"
               >
                 Why everyone
                 <br />
@@ -174,28 +173,27 @@ export default function WhyUsSection() {
                   transition={{ duration: 0.6, delay: i * 0.12 }}
                   className="group"
                 >
-                  <TiltCard tiltAmount={4} className="rounded-[1.5rem]">
-                  <div className="relative rounded-[1.5rem] bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_4px_40px_-12px_rgba(0,0,0,0.06)] p-6 sm:p-8 lg:p-10 overflow-hidden transition-all duration-500 hover:shadow-[0_8px_60px_-12px_rgba(0,0,0,0.1)] hover:bg-white/80">
-                    {/* Gradient corner accent */}
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary/[0.04] to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="relative rounded-full bg-[var(--color-card)] backdrop-blur-xl border border-[var(--color-card-border)] shadow-[0_4px_40px_-12px_rgba(0,0,0,0.06)] overflow-hidden transition-all duration-500 hover:shadow-[0_8px_60px_-12px_rgba(0,0,0,0.1)] hover:border-foreground/[0.1]">
+                    {/* Gradient accent on hover */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-primary/[0.04] to-teal/[0.04] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                    <div className="relative flex gap-6">
-                      <div className="shrink-0 h-12 w-12 rounded-2xl bg-gradient-to-br from-cream to-warm-grey flex items-center justify-center text-primary group-hover:from-primary/10 group-hover:to-teal/10 transition-all duration-300">
-                        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <div className="relative flex items-center gap-5 sm:gap-6 px-6 sm:px-8 py-6 sm:py-7">
+                      {/* Circular icon badge */}
+                      <div className="shrink-0 h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-gradient-to-br from-cream to-warm-grey flex items-center justify-center text-primary group-hover:from-primary/10 group-hover:to-teal/10 group-hover:scale-110 transition-all duration-500">
+                        <svg className="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                           <path strokeLinecap="round" strokeLinejoin="round" d={reason.icon} />
                         </svg>
                       </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-dark group-hover:text-primary transition-colors duration-300">
+                      <div className="flex-1">
+                        <h3 className="text-base sm:text-lg font-bold text-foreground group-hover:text-primary transition-colors duration-300">
                           {reason.title}
                         </h3>
-                        <p className="mt-2 text-sm text-muted leading-[1.8]">
+                        <p className="mt-1 text-xs sm:text-sm text-muted leading-[1.6]">
                           {reason.desc}
                         </p>
                       </div>
                     </div>
                   </div>
-                  </TiltCard>
                 </motion.div>
               ))}
             </div>

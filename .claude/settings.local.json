@@ -23,7 +23,12 @@
       "Bash(claude mcp:*)",
       "Bash(curl:*)",
       "Bash(rm -rf .next)",
-      "Bash(sed:*)"
+      "Bash(sed:*)",
+      "WebFetch(domain:compsych.konpo.co)",
+      "Read(//tmp/**)",
+      "Bash(python -c ':*)",
+      "Bash(python -c \"import sys; print\\(sys.version\\)\")",
+      "Bash(python)"
     ]
   }
 }
